@@ -180,3 +180,6 @@ body.guia{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:
 .nota-ios{font-size:.9rem;color:var(--gris);margin-top:6px}
 .cuidados .nota-ios{color:#B9C3E3}
 .guia .cta .nota-ios{flex-basis:100%;margin-top:0}
+.duda-enlace{display:inline-block;margin-top:8px;font-weight:700;color:var(--azul);text-underline-offset:3px}
+.atajos{margin-top:18px;font-size:.98rem;color:var(--gris);max-width:44ch;line-height:1.7}
+.atajos a{color:var(--azul);font-weight:600;text-underline-offset:3px}
