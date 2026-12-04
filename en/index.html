@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CustodiApp | Shared custody calendar and care rota app</title>
+  <meta name="description" content="The shared custody calendar you understand at a glance: alternating weeks, school holidays and your parenting plan in green and orange. Now also care rotas for elderly parents and dependent relatives. One-time purchase." />
+  <meta name="author" content="by Venero" />
+  <meta name="theme-color" content="#2D408F" />
+  <link rel="canonical" href="https://custodiapp.es/en/" />
+  <link rel="alternate" hreflang="en" href="https://custodiapp.es/en/" />
+  <link rel="alternate" hreflang="es" href="https://custodiapp.es/" />
+  <link rel="alternate" hreflang="x-default" href="https://custodiapp.es/" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:title" content="CustodiApp | Shared custody calendar and care rota app" />
+  <meta property="og:description" content="The shared custody calendar you understand at a glance: alternating weeks, school holidays and your parenting plan in green and orange. Now also care rotas for elderly parents and dependent relatives. One-time purchase." />
+  <meta property="og:url" content="https://custodiapp.es/en/" />
+  <meta property="og:image" content="https://custodiapp.es/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root{
+      --azul:#2D408F;
+      --azul-osc:#1E2B66;
+      --verde:#2E7D32;
+      --naranja:#F57C00;
+      --tinta:#1A2340;
+      --gris:#55607A;
+      --papel:#F6F7FB;
+      --linea:#DDE2EE;
+      --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Noto Serif",serif;
+      --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+    body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased}
+    img{max-width:100%;display:block}
+    a{color:var(--azul)}
+    a:focus-visible,.btn:focus-visible,.tienda:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:8px}
+    h1,h2,h3{font-family:var(--serif);color:var(--azul-osc);margin:0;font-weight:700;letter-spacing:-.01em}
+    h2{font-size:clamp(1.7rem,5.2vw,2.4rem);line-height:1.15;max-width:26ch}
+    h3{font-size:1.2rem;line-height:1.3}
+    p{margin:0}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+    .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:10}
+    .skip:focus{left:8px}
+
+    /* cabecera */
+    .top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--linea)}
+    .top-in{display:flex;align-items:center;justify-content:space-between;height:62px}
+    .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--azul-osc);font-family:var(--serif);font-weight:700;font-size:1.35rem}
+    .marca img{width:34px;height:auto}
+    .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;border-radius:12px}
+    .btn-azul{background:var(--azul);color:#fff}
+    .btn-azul:hover{background:var(--azul-osc)}
+    .btn-peq{padding:10px 16px;font-size:.95rem}
+
+    /* portada */
+    .hero{background:var(--papel)}
+    .hero-in{display:grid;gap:36px;padding-top:40px;padding-bottom:0}
+    h1{font-size:clamp(1.95rem,7vw,3.6rem);line-height:1.06;max-width:16ch}
+    .entradilla{margin-top:18px;font-size:1.1rem;color:var(--gris);max-width:36ch}
+    .tiendas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .tienda{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;text-decoration:none;border-radius:12px;padding:9px 18px 9px 14px;min-height:54px}
+    .tienda svg{width:24px;height:24px;fill:#fff;flex:none}
+    .tienda span{display:flex;flex-direction:column;font-weight:600;font-size:1.15rem;line-height:1.1}
+    .tienda small{font-size:.7rem;font-weight:500;opacity:.85}
+    .tienda:hover{background:#222}
+    .precio{margin-top:14px;font-size:.98rem;color:var(--gris)}
+    .precio strong{color:var(--tinta)}
+
+    .hero-visual{position:relative;display:flex;justify-content:center;padding-top:10px;height:520px;overflow:hidden}
+    .patron{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;width:min(100%,430px)}
+    .patron span{aspect-ratio:1;border-radius:10px}
+    .patron .c{background:var(--verde)}
+    .patron .s{background:var(--naranja)}
+    .patron .x{background:linear-gradient(135deg,var(--verde) 50%,var(--naranja) 50%)}
+    .movil{position:relative;margin:0;width:min(74%,300px);border-radius:34px;padding:9px;background:var(--tinta);box-shadow:0 30px 60px -20px rgba(26,35,64,.45)}
+    .movil img{border-radius:26px;width:100%;height:auto;background:#fff}
+    .hero-visual .movil{align-self:flex-start;border-bottom-left-radius:0;border-bottom-right-radius:0}
+
+    /* bloques */
+    .bloque{padding:72px 0}
+    
+    .dudas{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:28px}
+    .dudas li{position:relative;padding-left:34px}
+    .dudas li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:5px}
+    .dudas li.c::before{background:var(--verde)}
+    .dudas li.s::before{background:var(--naranja)}
+    .dudas p{margin-top:6px;color:var(--gris);max-width:46ch}
+    .etiquetas{margin-top:34px;padding-top:22px;border-top:1px solid var(--linea);color:var(--gris)}
+    .etiquetas strong{color:var(--tinta)}
+
+    .cuidados{background:var(--azul-osc);color:#E8ECF8}
+    .cuidados h2{color:#fff}
+    .cuidados-in{display:grid;gap:44px}
+    .cuidados-texto p{margin-top:16px;max-width:46ch}
+    .cuidados-texto strong{color:#fff}
+    .lista-cuidados{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid rgba(255,255,255,.18)}
+    .lista-cuidados li{border-bottom:1px solid rgba(255,255,255,.18)}
+    .lista-cuidados a{display:block;padding:14px 28px 14px 0;color:#fff;text-decoration:none;font-weight:600;position:relative}
+    .lista-cuidados a::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-top:2px solid #fff;border-right:2px solid #fff;transform:translateY(-50%) rotate(45deg)}
+    .lista-cuidados a:hover{color:#FFD7AE}
+    .nota{font-size:.95rem;color:#B9C3E3}
+    .pareja{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+    .pareja .movil{width:100%;border-radius:26px;padding:6px;background:#0E1533}
+    .pareja .movil img{border-radius:21px}
+    .pareja .movil:last-child{margin-top:44px}
+
+    .hechos{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:18px}
+    .hechos li{position:relative;padding-left:34px;max-width:52ch;color:var(--gris)}
+    .hechos li strong{color:var(--tinta)}
+    .hechos li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:5px;background:var(--verde)}
+    .hechos li:nth-child(even)::before{background:var(--naranja)}
+
+    .opiniones{background:var(--papel)}
+    .citas{display:grid;gap:22px;margin-top:30px}
+    blockquote{margin:0;padding:0 0 0 20px;border-left:3px solid var(--azul)}
+    blockquote p{font-family:var(--serif);font-size:1.25rem;line-height:1.4;color:var(--tinta);max-width:40ch}
+    blockquote footer{margin-top:8px;font-size:.92rem;color:var(--gris)}
+
+    .guias{display:grid;gap:30px;margin-top:30px}
+    .guias ul{list-style:none;padding:0;margin:12px 0 0}
+    .guias li{border-bottom:1px solid var(--linea)}
+    .guias a{display:block;padding:12px 0;text-decoration:none;font-weight:600}
+    .guias a:hover{text-decoration:underline}
+
+    .final{background:var(--papel);padding:72px 0 64px;text-align:center}
+    .final-in{display:flex;flex-direction:column;align-items:center}
+    .patron-peq{width:min(100%,280px);gap:6px;margin-bottom:28px}
+    .patron-peq span{border-radius:7px}
+    .final h2{margin:0 auto}
+    .final p{margin-top:12px;color:var(--gris)}
+    .final .tiendas{justify-content:center}
+    .firma{display:flex;align-items:center;gap:10px;margin-top:34px!important;font-size:.95rem}
+    .firma img{width:40px;height:40px;border-radius:50%}
+
+    .pie{border-top:1px solid var(--linea);padding:26px 0 34px;font-size:.92rem;color:var(--gris)}
+    .pie-in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+    .pie-enlaces{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+    @media (min-width:860px){
+      body{font-size:18px}
+      .hero-in{grid-template-columns:1.1fr .9fr;align-items:center;padding-top:72px;padding-bottom:72px}
+      .hero-visual{height:auto;overflow:visible;padding-top:0}
+      .hero-visual .movil{border-radius:34px;width:min(80%,320px)}
+      .bloque{padding:96px 0}
+      .dudas{grid-template-columns:1fr 1fr;gap:38px 48px}
+      .cuidados-in{grid-template-columns:1fr 1fr;align-items:center;gap:64px}
+      .citas{grid-template-columns:repeat(3,1fr)}
+      .hechos{grid-template-columns:1fr 1fr}
+      .guias{grid-template-columns:1fr 1fr;gap:56px}
+    }
+  </style>
+  <link rel="stylesheet" href="/estilo.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://custodiapp.es/en/#page",
+      "url": "https://custodiapp.es/en/",
+      "name": "CustodiApp | Shared custody calendar and care rota app",
+      "description": "The shared custody calendar you understand at a glance: alternating weeks, school holidays and your parenting plan in green and orange. Now also care rotas for elderly parents and dependent relatives. One-time purchase.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://custodiapp.es/#web"
+      },
+      "about": {
+        "@id": "https://custodiapp.es/#app"
+      },
+      "publisher": {
+        "@id": "https://custodiapp.es/#organizacion"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Skip to content</a>
+  <header class="cab"><div class="cab-in"><a class="marca" href="/en/" aria-label="CustodiApp by Venero, home"><img src="/logo-192.png" width="34" height="41" alt="" /><span class="marca-txt"><span class="marca-nombre">CustodiApp</span><img class="marca-firma" src="/byvenero-firma.svg" width="64" height="18" alt="by Venero" /></span></a><span class="cab-der"><a class="cab-idioma" href="https://custodiapp.es/" hreflang="es" lang="es">Español</a><a class="btn-cab" href="#download">Download</a></span></div></header>
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="wrap hero-in">
+        <div class="hero-texto">
+          <h1>The shared custody calendar you understand at a glance</h1>
+          <p class="entradilla">Alternating weeks, school holidays and your parenting plan in one calendar, in green and orange. Open the app and you know who has the kids today, this weekend and in August.</p>
+          <div class="tiendas"><a class="tienda" href="https://play.google.com/store/apps/details?id=com.custodiapp.app&hl=en" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg><span><small>Get it on</small>Google Play</span></a><a class="tienda" href="https://apps.apple.com/app/id6761027424" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small>App Store</span></a></div><p class="precio">One-time purchase. No subscription and no account.</p>
+        </div>
+        <div class="hero-visual">
+          <figure class="movil">
+            <img src="/app-en-custodia.webp" width="390" height="844" alt="CustodiApp custody calendar for December: green days with the kids, orange days without them" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="features">
+      <div class="wrap">
+        <h2>The usual questions, answered without counting on your fingers</h2>
+        <ul class="dudas">
+          <li class="c"><h3>Is this weekend mine?</h3><p>You see it as soon as you open the app. Set your pattern once, week on week off or whatever you have agreed, and the app repeats it all year.</p></li>
+          <li class="s"><h3>How was Christmas split this year?</h3><p>Christmas, Easter and the summer halves, placed on top of your usual pattern.</p></li>
+          <li class="c"><h3>We swapped Tuesday. Now what?</h3><p>Note the change on that day. The rest of the calendar stays as it was.</p></li>
+          <li class="s"><h3>What does the plan say about pick-ups?</h3><p>Upload the PDF of your parenting plan and search it by keyword, inside the app and offline.</p></li>
+        </ul>
+        <p class="etiquetas">You choose how it reads: <strong>With kids / No kids</strong> or <strong>With Dad / With Mom</strong>.</p>
+      </div>
+    </section>
+
+    <section class="bloque cuidados" id="care">
+      <div class="wrap cuidados-in">
+        <div class="cuidados-texto">
+          <h2>Now also for sharing care</h2>
+          <p>Create other calendars, separate from your children's, for anything shared between several people: up to 6, each with their own colour.</p>
+          <ul class="lista-cuidados"><li><a href="/en/caring-for-elderly-parent-siblings.html">Caring for a parent between siblings</a></li><li><a href="/en/caregiver-shift-schedule.html">Caregiver shifts: morning, afternoon and night</a></li></ul>
+          <p><strong>My agenda</strong> brings together everything you are on, week by week, and warns you when two things overlap. It only warns: you decide.</p><p class="nota nota-ios">On iPhone, care calendars arrive with the next update.</p>
+        </div>
+        <div class="pareja">
+          <figure class="movil"><img src="/app-en-turnos.webp" width="390" height="844" loading="lazy" alt="Care calendar for Mom with morning, afternoon and night shifts shared between Ana and Luis" /></figure>
+          <figure class="movil"><img src="/app-en-agenda.webp" width="390" height="844" loading="lazy" alt="My agenda: what is yours this week across all your calendars, with a warning when they overlap" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="privacy">
+      <div class="wrap">
+        <h2>Your data stays on your phone</h2>
+        <ul class="hechos">
+          <li><strong>No account.</strong> No sign-up and no email address.</li>
+          <li><strong>No cloud.</strong> Your calendar and your plan are stored on your phone and work offline.</li>
+          <li><strong>Backup.</strong> When you change phones, you take all your calendars with you.</li>
+          <li><strong>Nothing is deleted with one tap.</strong> The app always asks first.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bloque" id="guides">
+      <div class="wrap">
+        <h2>Guides for your situation</h2>
+        <div class="guias">
+          <div><h3>Shared custody</h3><ul><li><a href="/en/shared-custody-calendar.html">Shared custody calendar</a></li><li><a href="/en/alternating-weeks-custody-schedule.html">Alternating weeks</a></li><li><a href="/en/custody-holiday-schedule.html">Holiday schedule</a></li><li><a href="/en/parenting-plan-calendar.html">Parenting plan calendar</a></li><li><a href="/en/2-2-3-custody-schedule.html">2-2-3 custody schedule</a></li><li><a href="/en/2-2-5-5-custody-schedule.html">2-2-5-5 custody schedule</a></li><li><a href="/en/alternating-weekends-custody-schedule.html">Alternating weekends</a></li></ul></div>
+          <div><h3>Care and other rotas</h3><ul><li><a href="/en/caring-for-elderly-parent-siblings.html">Caring for a parent between siblings</a></li><li><a href="/en/caregiver-shift-schedule.html">Caregiver shifts: morning, afternoon and night</a></li><li><a href="/en/hospital-visit-rota-family.html">Hospital visiting rota</a></li><li><a href="/en/family-care-rota-template.html">Family care rota</a></li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="download">
+      <div class="wrap final-in">
+        <div class="patron patron-peq" aria-hidden="true">
+          <span class="c"></span><span class="c"></span><span class="s"></span><span class="s"></span><span class="c"></span><span class="c"></span><span class="c"></span>
+        </div>
+        <h2>Stop doing the maths</h2>
+        <p>Download it, set your pattern and see your whole year.</p>
+        <div class="tiendas"><a class="tienda" href="https://play.google.com/store/apps/details?id=com.custodiapp.app&hl=en" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg><span><small>Get it on</small>Google Play</span></a><a class="tienda" href="https://apps.apple.com/app/id6761027424" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small>App Store</span></a></div><p class="precio">One-time purchase. No subscription and no account.</p>
+        <p class="nota-idioma">The app is available in English and Spanish.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="pie"><div class="pie-in"><div class="pie-marca"><img src="/byvenero-logo-oscuro.svg" width="190" height="75" alt="by Venero" /></div><p class="pie-firma">CustodiApp is a by Venero app, made in Gran Canaria, Spain.</p><p class="pie-enlaces"><a href="/en/">Home</a><a href="https://custodiapp.es/privacy.html#en">Privacy policy</a><a href="https://custodiapp.es/aviso-legal.html" hreflang="es">Legal notice (in Spanish)</a><a href="mailto:soporte@custodiapp.es">soporte@custodiapp.es</a><a href="https://custodiapp.es/" hreflang="es" lang="es">Versión en español</a></p><p class="pie-copy">© 2026 Javier Martínez Venero · by Venero</p></div></footer>
+</body>
+</html>

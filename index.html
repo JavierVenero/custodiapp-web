@@ -4,12 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CustodiApp | Calendario de custodia compartida claro, visual y completo</title>
-  <meta name="description" content="CustodiApp organiza tu custodia compartida con calendario visual, convenio regulador, vacaciones, excepciones y etiquetas personalizables. Disponible en iPhone y Android con pago único." />
+  <meta name="description" content="CustodiApp organiza tu custodia compartida con calendario visual, convenio regulador, vacaciones y excepciones. Y ahora también turnos de cuidado: mayores, personas dependientes, mascotas y casas compartidas. Pago único." />
   <meta name="keywords" content="custodia compartida, calendario custodia compartida, app custodia compartida, convenio regulador, vacaciones custodia, calendario familiar" />
-  <meta name="author" content="CustodiApp" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="author" content="by Venero" />
+  <meta name="theme-color" content="#2D408F" />
 
   <link rel="canonical" href="https://custodiapp.es/" />
+  <link rel="alternate" hreflang="es" href="https://custodiapp.es/" />
+  <link rel="alternate" hreflang="en" href="https://custodiapp.es/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://custodiapp.es/" />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
@@ -24,1064 +27,373 @@
   <meta name="twitter:title" content="CustodiApp | Calendario de custodia compartida claro, visual y completo" />
   <meta name="twitter:description" content="CustodiApp organiza custodia compartida, vacaciones, excepciones y convenio regulador de forma visual. Pago único sin cuotas ni mensualidades." />
   <meta name="twitter:image" content="https://custodiapp.es/og.png" />
-
   <style>
-    :root {
-      --bg: #07111f;
-      --bg-2: #0b1628;
-      --panel: rgba(255, 255, 255, 0.07);
-      --panel-strong: rgba(255, 255, 255, 0.10);
-      --text: #eef4ff;
-      --muted: #b8c7dd;
-      --line: rgba(255, 255, 255, 0.12);
-      --primary: #2f80ed;
-      --primary-hover: #2369c4;
-      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-      --max: 1180px;
-      --header-offset: 92px;
-      --radius-xl: 28px;
-      --radius-lg: 22px;
-      --radius-md: 18px;
-      --radius-sm: 14px;
+    :root{
+      --azul:#2D408F;
+      --azul-osc:#1E2B66;
+      --verde:#2E7D32;
+      --naranja:#F57C00;
+      --tinta:#1A2340;
+      --gris:#55607A;
+      --papel:#F6F7FB;
+      --linea:#DDE2EE;
+      --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Noto Serif",serif;
+      --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+    body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased}
+    img{max-width:100%;display:block}
+    a{color:var(--azul)}
+    a:focus-visible,.btn:focus-visible,.tienda:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:8px}
+    h1,h2,h3{font-family:var(--serif);color:var(--azul-osc);margin:0;font-weight:700;letter-spacing:-.01em}
+    h2{font-size:clamp(1.7rem,5.2vw,2.4rem);line-height:1.15;max-width:26ch}
+    h3{font-size:1.2rem;line-height:1.3}
+    p{margin:0}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+    .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:10}
+    .skip:focus{left:8px}
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    /* cabecera */
+    .top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--linea)}
+    .top-in{display:flex;align-items:center;justify-content:space-between;height:62px}
+    .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--azul-osc);font-family:var(--serif);font-weight:700;font-size:1.35rem}
+    .marca img{width:34px;height:auto}
+    .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;border-radius:12px}
+    .btn-azul{background:var(--azul);color:#fff}
+    .btn-azul:hover{background:var(--azul-osc)}
+    .btn-peq{padding:10px 16px;font-size:.95rem}
 
-    html {
-      scroll-behavior: smooth;
-    }
+    /* portada */
+    .hero{background:var(--papel)}
+    .hero-in{display:grid;gap:36px;padding-top:40px;padding-bottom:0}
+    h1{font-size:clamp(1.95rem,7vw,3.6rem);line-height:1.06;max-width:16ch}
+    .entradilla{margin-top:18px;font-size:1.1rem;color:var(--gris);max-width:36ch}
+    .tiendas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .tienda{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;text-decoration:none;border-radius:12px;padding:9px 18px 9px 14px;min-height:54px}
+    .tienda svg{width:24px;height:24px;fill:#fff;flex:none}
+    .tienda span{display:flex;flex-direction:column;font-weight:600;font-size:1.15rem;line-height:1.1}
+    .tienda small{font-size:.7rem;font-weight:500;opacity:.85}
+    .tienda:hover{background:#222}
+    .precio{margin-top:14px;font-size:.98rem;color:var(--gris)}
+    .precio strong{color:var(--tinta)}
 
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(47, 128, 237, 0.16), transparent 35%),
-        radial-gradient(circle at top right, rgba(39, 174, 96, 0.10), transparent 28%),
-        linear-gradient(180deg, #07111f 0%, #0a1424 100%);
-      color: var(--text);
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
+    .hero-visual{position:relative;display:flex;justify-content:center;padding-top:10px;height:520px;overflow:hidden}
+    .patron{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;width:min(100%,430px)}
+    .patron span{aspect-ratio:1;border-radius:10px}
+    .patron .c{background:var(--verde)}
+    .patron .s{background:var(--naranja)}
+    .patron .x{background:linear-gradient(135deg,var(--verde) 50%,var(--naranja) 50%)}
+    .movil{position:relative;margin:0;width:min(74%,300px);border-radius:34px;padding:9px;background:var(--tinta);box-shadow:0 30px 60px -20px rgba(26,35,64,.45)}
+    .movil img{border-radius:26px;width:100%;height:auto;background:#fff}
+    .hero-visual .movil{align-self:flex-start;border-bottom-left-radius:0;border-bottom-right-radius:0}
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .container {
-      width: min(var(--max), calc(100% - 32px));
-      margin: 0 auto;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 17, 31, 0.82);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 78px;
-      padding: 10px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      flex-shrink: 1;
-    }
-
-    .brand img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      border-radius: 12px;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      min-width: 0;
-    }
-
-    .brand-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-
-    .brand-subtitle {
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.2;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      flex-shrink: 0;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 50px;
-      padding: 0 20px;
-      border-radius: var(--radius-sm);
-      font-weight: 800;
-      font-size: 1rem;
-      transition: 0.18s ease;
-      cursor: pointer;
-      border: 0;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary) 0%, #1f6bd0 100%);
-      color: #fff;
-      box-shadow: 0 16px 34px rgba(47, 128, 237, 0.22);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      background: linear-gradient(135deg, var(--primary-hover) 0%, #1b5cb1 100%);
-    }
-
-    .store-btn {
-      display: inline-flex;
-      align-items: center;
-      background: #000;
-      color: #fff;
-      border: 1px solid #a6a6a6;
-      border-radius: 8px;
-      padding: 5px 14px;
-      text-decoration: none;
-      height: 48px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      box-sizing: border-box;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.26);
-    }
+    /* bloques */
+    .bloque{padding:72px 0}
     
-    .store-btn:hover {
-      transform: scale(1.04);
-      border-color: #fff;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.36);
-    }
-    
-    .store-btn svg {
-      height: 26px;
-      width: auto;
-      margin-right: 10px;
-      fill: #fff;
-    }
-    
-    .store-btn .text-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      text-align: left;
-    }
-    
-    .store-btn .text-top {
-      font-size: 0.65rem;
-      line-height: 1.1;
-      margin-bottom: 2px;
-    }
-    
-    .store-btn .text-bottom {
-      font-size: 1.1rem;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: -0.02em;
-    }
-
-    .highlight-menu {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-    
-    .highlight-pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 99px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    
-    .highlight-pill:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-
-    .hero {
-      padding: 42px 0 24px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.02fr 0.98fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .hero-text {
-      padding-top: 40px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: rgba(39, 174, 96, 0.10);
-      color: #d7f6e2;
-      border: 1px solid rgba(39, 174, 96, 0.18);
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      margin: 0 0 16px;
-      font-size: clamp(2.2rem, 4.5vw, 4.2rem);
-      line-height: 1.05;
-      letter-spacing: -0.04em;
-      max-width: 650px;
-    }
-
-    .hero-lead {
-      margin: 0 0 28px;
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 650px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-
-    .microproof {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .microproof strong {
-      color: #ffffff;
-    }
-
-    .hero-card {
-      padding: 16px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.04) 100%);
-      border: 1px solid rgba(255,255,255,0.10);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow);
-      min-width: 0;
-    }
-
-    .hero-gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .hero-gallery img {
-      width: 100%;
-      height: auto;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.12);
-      transition: 0.2s ease;
-    }
-
-    .hero-gallery img:hover {
-      transform: translateY(-3px);
-      border-color: rgba(47, 128, 237, 0.60);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    }
-
-    .value-strip {
-      padding: 18px 0 8px;
-    }
-
-    .value-strip-inner {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      padding: 14px;
-      border-radius: var(--radius-xl);
-      background: rgba(255,255,255,0.055);
-      border: 1px solid var(--line);
-      box-shadow: 0 12px 26px rgba(0,0,0,0.12);
-    }
-
-    .value-pill {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 54px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: #fff;
-      font-weight: 800;
-      text-align: center;
-      font-size: 0.95rem;
-    }
-
-    .section {
-      padding: 30px 0;
-      scroll-margin-top: var(--header-offset);
-    }
-
-    .section-title {
-      margin: 0 0 10px;
-      font-size: clamp(1.7rem, 3vw, 2.5rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-    }
-
-    .section-lead {
-      margin: 0 0 24px;
-      color: var(--muted);
-      max-width: 780px;
-      font-size: 1.02rem;
-    }
-
-    .feature-grid,
-    .pain-grid,
-    .reviews-grid,
-    .guides-grid,
-    .audience-grid {
-      display: grid;
-      gap: 16px;
-    }
-
-    .feature-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .pain-grid,
-    .reviews-grid,
-    .audience-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .guides-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .card {
-      display: block;
-      padding: 20px;
-      border-radius: var(--radius-lg);
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--line);
-      box-shadow: 0 12px 26px rgba(0,0,0,0.12);
-      transition: 0.18s ease;
-      min-width: 0;
-    }
-
-    .card:hover {
-      transform: translateY(-1px);
-      border-color: rgba(47, 128, 237, 0.45);
-      background: rgba(255,255,255,0.07);
-    }
-
-    .card h3 {
-      margin: 0 0 10px;
-      font-size: 1.12rem;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .card ul {
-      margin: 14px 0 0;
-      padding-left: 18px;
-      color: var(--muted);
-    }
-
-    .card li + li {
-      margin-top: 8px;
-    }
-
-    .clarity-panel {
-      padding: 28px;
-      border-radius: var(--radius-xl);
-      background: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.05) 100%);
-      border: 1px solid rgba(255,255,255,0.11);
-      box-shadow: var(--shadow);
-    }
-
-    .clarity-panel h2 {
-      margin: 0 0 10px;
-      font-size: clamp(1.9rem, 3.4vw, 3rem);
-      line-height: 1.05;
-      letter-spacing: -0.04em;
-    }
-
-    .clarity-panel p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 820px;
-      font-size: 1.05rem;
-    }
-
-    .review-quote {
-      font-size: 1rem;
-      color: #f3f7ff;
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-
-    .review-source {
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .guide-card {
-      display: block;
-      padding: 18px;
-      border-radius: 20px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--line);
-      transition: 0.18s ease;
-      min-width: 0;
-    }
-
-    .guide-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(47, 128, 237, 0.45);
-      background: rgba(255,255,255,0.08);
-    }
-
-    .guide-card strong {
-      display: block;
-      font-size: 1.05rem;
-      color: #fff;
-      margin-bottom: 6px;
-      line-height: 1.25;
-    }
-
-    .guide-card span {
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.45;
-      display: block;
-    }
-
-    .final-cta {
-      padding: 32px 0 56px;
-    }
-
-    .cta-panel {
-      padding: 30px;
-      border-radius: var(--radius-xl);
-      background: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.05) 100%);
-      border: 1px solid rgba(255,255,255,0.11);
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-
-    .cta-panel h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.8rem, 3.2vw, 2.9rem);
-      line-height: 1.08;
-    }
-
-    .cta-panel p {
-      margin: 0 auto 22px;
-      max-width: 760px;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-
-    .cta-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .footer {
-      padding: 0 0 30px;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: center;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 0.94rem;
-      border-top: 1px solid rgba(255,255,255,0.07);
-      padding-top: 20px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .footer a:hover {
-      color: #fff;
-    }
-
-    @media (max-width: 1000px) {
-      .feature-grid,
-      .value-strip-inner {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 700px) {
-      :root {
-        --header-offset: 70px;
-      }
-
-      .container {
-        width: min(var(--max), calc(100% - 20px));
-      }
-
-      .topbar-inner {
-        min-height: 60px;
-        padding: 10px 0;
-        align-items: center;
-        gap: 8px;
-        justify-content: space-between;
-      }
-      
-      .brand {
-        gap: 8px;
-        min-width: 0;
-        flex: 1 1 auto;
-      }
-
-      .brand img {
-        width: 38px;
-        height: 38px;
-        border-radius: 10px;
-      }
-
-      .brand-title {
-        font-size: 1.1rem;
-      }
-
-      .brand-subtitle {
-        display: none;
-      }
-      
-      .top-actions {
-        gap: 6px;
-        flex-shrink: 0;
-      }
-
-      .top-actions .btn {
-        min-height: 42px;
-        padding: 0 16px;
-        font-size: 0.9rem;
-        border-radius: 12px;
-      }
-      
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .hero {
-        padding: 22px 0 18px;
-      }
-
-      .hero-text {
-        padding-top: 0;
-      }
-
-      .eyebrow {
-        margin-bottom: 14px;
-        padding: 8px 12px;
-        font-size: 0.78rem;
-        line-height: 1.2;
-      }
-
-      h1 {
-        font-size: 2.2rem;
-        max-width: none;
-        margin-bottom: 12px;
-      }
-
-      .hero-lead {
-        font-size: 1.05rem;
-        margin-bottom: 20px;
-      }
-
-      .hero-actions {
-        gap: 10px;
-        margin-bottom: 16px;
-        justify-content: flex-start;
-      }
-      
-      .highlight-menu {
-        margin-bottom: 18px;
-        gap: 8px;
-      }
-
-      .highlight-pill {
-        padding: 8px 14px;
-        font-size: 0.85rem;
-      }
-      
-      .microproof {
-        font-size: 0.92rem;
-        margin-top: 18px;
-      }
-
-      .hero-card {
-        padding: 10px;
-        border-radius: 20px;
-      }
-
-      .hero-gallery {
-        gap: 8px;
-      }
-
-      .hero-gallery img {
-        border-radius: 10px;
-      }
-
-      .value-strip-inner,
-      .feature-grid,
-      .pain-grid,
-      .reviews-grid,
-      .guides-grid,
-      .audience-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .value-pill {
-        min-height: 48px;
-      }
-
-      .section {
-        padding: 22px 0;
-      }
-
-      .section-title {
-        font-size: 1.85rem;
-        margin-bottom: 8px;
-      }
-
-      .section-lead {
-        font-size: 0.98rem;
-        margin-bottom: 18px;
-      }
-
-      .card,
-      .guide-card {
-        padding: 16px;
-        border-radius: 18px;
-      }
-
-      .card h3,
-      .guide-card strong {
-        font-size: 1.02rem;
-      }
-
-      .card p,
-      .guide-card span,
-      .card li,
-      .review-quote {
-        font-size: 0.95rem;
-      }
-
-      .clarity-panel {
-        padding: 22px 16px;
-        border-radius: 20px;
-      }
-
-      .final-cta {
-        padding: 24px 0 40px;
-      }
-
-      .cta-panel {
-        padding: 22px 16px;
-        border-radius: 20px;
-      }
-
-      .cta-panel h2 {
-        font-size: 2rem;
-      }
-
-      .cta-panel p {
-        font-size: 0.98rem;
-      }
-
-      .footer {
-        padding-bottom: 22px;
-      }
-
-      .footer-inner {
-        font-size: 0.9rem;
-        gap: 10px;
-      }
+    .dudas{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:28px}
+    .dudas li{position:relative;padding-left:34px}
+    .dudas li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:5px}
+    .dudas li.c::before{background:var(--verde)}
+    .dudas li.s::before{background:var(--naranja)}
+    .dudas p{margin-top:6px;color:var(--gris);max-width:46ch}
+    .etiquetas{margin-top:34px;padding-top:22px;border-top:1px solid var(--linea);color:var(--gris)}
+    .etiquetas strong{color:var(--tinta)}
+
+    .cuidados{background:var(--azul-osc);color:#E8ECF8}
+    .cuidados h2{color:#fff}
+    .cuidados-in{display:grid;gap:44px}
+    .cuidados-texto p{margin-top:16px;max-width:46ch}
+    .cuidados-texto strong{color:#fff}
+    .lista-cuidados{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid rgba(255,255,255,.18)}
+    .lista-cuidados li{border-bottom:1px solid rgba(255,255,255,.18)}
+    .lista-cuidados a{display:block;padding:14px 28px 14px 0;color:#fff;text-decoration:none;font-weight:600;position:relative}
+    .lista-cuidados a::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-top:2px solid #fff;border-right:2px solid #fff;transform:translateY(-50%) rotate(45deg)}
+    .lista-cuidados a:hover{color:#FFD7AE}
+    .nota{font-size:.95rem;color:#B9C3E3}
+    .pareja{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+    .pareja .movil{width:100%;border-radius:26px;padding:6px;background:#0E1533}
+    .pareja .movil img{border-radius:21px}
+    .pareja .movil:last-child{margin-top:44px}
+
+    .hechos{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:18px}
+    .hechos li{position:relative;padding-left:34px;max-width:52ch;color:var(--gris)}
+    .hechos li strong{color:var(--tinta)}
+    .hechos li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:5px;background:var(--verde)}
+    .hechos li:nth-child(even)::before{background:var(--naranja)}
+
+    .opiniones{background:var(--papel)}
+    .citas{display:grid;gap:22px;margin-top:30px}
+    blockquote{margin:0;padding:0 0 0 20px;border-left:3px solid var(--azul)}
+    blockquote p{font-family:var(--serif);font-size:1.25rem;line-height:1.4;color:var(--tinta);max-width:40ch}
+    blockquote footer{margin-top:8px;font-size:.92rem;color:var(--gris)}
+
+    .guias{display:grid;gap:30px;margin-top:30px}
+    .guias ul{list-style:none;padding:0;margin:12px 0 0}
+    .guias li{border-bottom:1px solid var(--linea)}
+    .guias a{display:block;padding:12px 0;text-decoration:none;font-weight:600}
+    .guias a:hover{text-decoration:underline}
+
+    .final{background:var(--papel);padding:72px 0 64px;text-align:center}
+    .final-in{display:flex;flex-direction:column;align-items:center}
+    .patron-peq{width:min(100%,280px);gap:6px;margin-bottom:28px}
+    .patron-peq span{border-radius:7px}
+    .final h2{margin:0 auto}
+    .final p{margin-top:12px;color:var(--gris)}
+    .final .tiendas{justify-content:center}
+    .firma{display:flex;align-items:center;gap:10px;margin-top:34px!important;font-size:.95rem}
+    .firma img{width:40px;height:40px;border-radius:50%}
+
+    .pie{border-top:1px solid var(--linea);padding:26px 0 34px;font-size:.92rem;color:var(--gris)}
+    .pie-in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+    .pie-enlaces{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+    @media (min-width:860px){
+      body{font-size:18px}
+      .hero-in{grid-template-columns:1.1fr .9fr;align-items:center;padding-top:72px;padding-bottom:72px}
+      .hero-visual{height:auto;overflow:visible;padding-top:0}
+      .hero-visual .movil{border-radius:34px;width:min(80%,320px)}
+      .bloque{padding:96px 0}
+      .dudas{grid-template-columns:1fr 1fr;gap:38px 48px}
+      .cuidados-in{grid-template-columns:1fr 1fr;align-items:center;gap:64px}
+      .citas{grid-template-columns:repeat(3,1fr)}
+      .hechos{grid-template-columns:1fr 1fr}
+      .guias{grid-template-columns:1fr 1fr;gap:56px}
     }
   </style>
+  <link rel="stylesheet" href="estilo.css" />
+<!-- datos-estructurados -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://custodiapp.es/#organizacion",
+      "name": "by Venero",
+      "url": "https://custodiapp.es/",
+      "logo": "https://custodiapp.es/custodiapp_logo_oficial.png",
+      "email": "soporte@custodiapp.es",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Las Palmas de Gran Canaria",
+        "addressCountry": "ES"
+      },
+      "alternateName": "CustodiApp by Venero",
+      "founder": {
+        "@type": "Person",
+        "name": "Javier Martínez Venero"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://custodiapp.es/#web",
+      "name": "CustodiApp",
+      "url": "https://custodiapp.es/",
+      "inLanguage": "es",
+      "publisher": {
+        "@id": "https://custodiapp.es/#organizacion"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://custodiapp.es/#app",
+      "name": "CustodiApp",
+      "operatingSystem": "Android, iOS",
+      "applicationCategory": "LifestyleApplication",
+      "inLanguage": [
+        "es",
+        "en"
+      ],
+      "description": "CustodiApp organiza tu custodia compartida con calendario visual, convenio regulador, vacaciones y excepciones. Y ahora también turnos de cuidado: mayores, personas dependientes, mascotas y casas compartidas. Pago único.",
+      "url": "https://custodiapp.es/",
+      "image": "https://custodiapp.es/og.png",
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.custodiapp.app",
+        "https://apps.apple.com/es/app/custodiapp/id6761027424"
+      ],
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.custodiapp.app",
+        "https://apps.apple.com/es/app/custodiapp/id6761027424"
+      ],
+      "publisher": {
+        "@id": "https://custodiapp.es/#organizacion"
+      },
+      "author": {
+        "@id": "https://custodiapp.es/#organizacion"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#inicio" aria-label="Ir al inicio de CustodiApp">
-        <img src="logo_transparente.png" alt="Logo de CustodiApp" />
-        <div class="brand-text">
-          <div class="brand-title">CustodiApp</div>
-          <div class="brand-subtitle">Calendario de custodia compartida claro, visual y completo</div>
-        </div>
-      </a>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
 
-      <div class="top-actions">
-        <a class="btn btn-primary" href="#descargar">
-          Descargar App
-        </a>
-      </div>
-    </div>
-  </header>
+  <header class="cab"><div class="cab-in"><a class="marca" href="https://custodiapp.es/" aria-label="CustodiApp by Venero, inicio"><img src="logo-192.png" width="34" height="41" alt="" /><span class="marca-txt"><span class="marca-nombre">CustodiApp</span><img class="marca-firma" src="byvenero-firma.svg" width="64" height="18" alt="by Venero" /></span></a><span class="cab-der"><a class="cab-idioma" href="https://custodiapp.es/en/" hreflang="en" lang="en">English</a><a class="btn-cab" href="#descargar">Descargar</a></span></div></header>
 
-  <main id="inicio">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <div class="eyebrow">Calendario visual · Convenio regulador · Pago único</div>
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="wrap hero-in">
+        <div class="hero-texto">
+          <h1>El calendario de custodia compartida que se entiende de un vistazo</h1>
+          <p class="entradilla">Semanas alternas, vacaciones, Navidad y tu convenio regulador en un calendario en verde y naranja. Abres la app y sabes qué toca hoy, este finde y en agosto.</p>
 
-          <h1>Tu custodia compartida, clara de verdad</h1>
-
-          <p class="hero-lead">
-            Semanas alternas, vacaciones, convenio regulador, cambios y excepciones en una sola app. Deja de hacer cuentas de cabeza, revisar mensajes antiguos o dudar qué día toca.
-          </p>
-
-          <div class="hero-actions">
-            <a class="store-btn" href="https://apps.apple.com/es/app/custodiapp/id6761027424" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-              <div class="text-col">
-                <span class="text-top">DISPONIBLE EN</span>
-                <span class="text-bottom">App Store</span>
-              </div>
+          <div class="tiendas">
+            <a class="tienda" href="https://play.google.com/store/apps/details?id=com.custodiapp.app" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
+              <span><small>Disponible en</small>Google Play</span>
             </a>
-            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.custodiapp.app" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
-              <div class="text-col">
-                <span class="text-top">DISPONIBLE EN</span>
-                <span class="text-bottom">Google Play</span>
-              </div>
+            <a class="tienda" href="https://apps.apple.com/es/app/custodiapp/id6761027424" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+              <span><small>Disponible en</small>App Store</span>
             </a>
           </div>
+          <p class="precio">Pago único: <strong>2,99 €</strong> en Android y <strong>3,99 €</strong> en iPhone. Sin cuentas ni suscripción.</p>
+        </div>
+
+        <div class="hero-visual">
           
-          <div class="highlight-menu">
-            <a href="#funciones" class="highlight-pill">⚙️ Funciones</a>
-            <a href="#para-quien" class="highlight-pill">👥 Para quién es</a>
-            <a href="#guias" class="highlight-pill">📚 Guías</a>
-          </div>
-
-          <div class="microproof">
-            <strong>Disponible en iPhone y Android.</strong> Pago único. Sin cuotas ni mensualidades.
-          </div>
-        </div>
-
-        <div class="hero-card" aria-label="Vista previa de la app">
-          <div class="hero-gallery">
-            <img src="screen-1.png" alt="Vista anual del calendario de custodia compartida" />
-            <img src="screen-2.png" alt="Pantalla de reglas de convenio y vacaciones" />
-            <img src="screen-3.png" alt="Pantalla de patrón de 14 días y ajustes" />
-          </div>
+          <figure class="movil">
+            <img src="app-custodia.webp" width="390" height="844" alt="Calendario de custodia de diciembre en CustodiApp: días en verde con los niños y en naranja sin ellos" />
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="value-strip" aria-label="Resumen de ventajas de CustodiApp">
-      <div class="container">
-        <div class="value-strip-inner">
-          <div class="value-pill">Calendario visual</div>
-          <div class="value-pill">Convenio regulador integrado</div>
-          <div class="value-pill">Etiquetas configurables</div>
-          <div class="value-pill">Pago único</div>
+    <section class="bloque" id="funciones">
+      <div class="wrap">
+        <h2>Las dudas de siempre, resueltas sin contar con los dedos</h2>
+        <ul class="dudas">
+          <li class="c">
+            <h3>¿Este fin de semana me toca?</h3>
+            <p>Lo ves al abrir la app. Pones tu patrón una vez, semanas alternas o el que tengáis, y la app lo repite todo el año.</p>
+          </li>
+          <li class="s">
+            <h3>¿Cómo quedaba la Navidad este año?</h3>
+            <p>Navidad, Semana Santa y las quincenas de verano según tu convenio, colocadas encima del patrón de siempre.</p>
+          </li>
+          <li class="c">
+            <h3>Cambiamos el martes. ¿Y ahora qué?</h3>
+            <p>Apuntas el cambio y su nota en ese día. El resto del calendario sigue igual.</p>
+          </li>
+          <li class="s">
+            <h3>¿Qué dice el convenio de las recogidas?</h3>
+            <p>Sube el PDF de tu convenio y búscalo por palabras, sin salir de la app y sin internet.</p>
+          </li>
+        </ul>
+        <p class="etiquetas">Tú eliges cómo se lee: <strong>Con niñ@s / Sin niñ@s</strong> o <strong>Con papá / Con mamá</strong>.</p>
+      </div>
+    </section>
+
+    <section class="bloque cuidados" id="novedades">
+      <div class="wrap cuidados-in">
+        <div class="cuidados-texto">
+          <h2>Ahora también para repartir cuidados</h2>
+          <p>Crea otros calendarios, separados del de tus hijos, para todo lo que se reparte entre varias personas: hasta 6, cada una con su color.</p>
+          <ul class="lista-cuidados">
+            <li><a href="https://custodiapp.es/turnos-cuidado-padres-mayores-hermanos.html">Cuidar a un padre o una madre entre hermanos</a></li>
+            <li><a href="https://custodiapp.es/turnos-cuidadores-persona-dependiente.html">Turnos de mañana, tarde y noche con una persona dependiente</a></li>
+            <li><a href="https://custodiapp.es/custodia-compartida-mascota.html">La mascota, una semana con cada uno</a></li>
+            <li><a href="https://custodiapp.es/casa-vacaciones-compartida-turnos.html">La casa de vacaciones de la familia</a></li>
+          </ul>
+          <p><strong>Mi agenda</strong> junta todo lo que te toca, semana a semana, y te avisa si dos cosas coinciden. Solo avisa: decides tú.</p>
+          <p class="nota nota-ios">En iPhone, los calendarios de cuidados llegan con la próxima actualización.</p>
+          <p class="nota">¿Ya usas CustodiApp? Tu calendario y tus datos siguen exactamente como estaban.</p>
+        </div>
+        <div class="pareja">
+          <figure class="movil">
+            <img src="app-turnos.webp" width="390" height="844" loading="lazy" alt="Calendario de turnos de cuidado de una madre mayor, con mañana, tarde y noche repartidas entre Ana y Luis" />
+          </figure>
+          <figure class="movil">
+            <img src="app-agenda.webp" width="390" height="844" loading="lazy" alt="Mi agenda: lo que te toca esta semana en todos tus calendarios, con aviso cuando coinciden" />
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="section" id="funciones">
-      <div class="container">
-        <h2 class="section-title">Funciones clave</h2>
-        <p class="section-lead">
-          Una app pensada específicamente para organizar la custodia compartida: calendario visual, convenio regulador, vacaciones, excepciones y etiquetas configurables sin perder el hilo.
-        </p>
+    <section class="bloque" id="para-quien">
+      <div class="wrap">
+        <h2>Tus datos no salen de tu móvil</h2>
+        <ul class="hechos">
+          <li><strong>Sin cuentas.</strong> No te registras ni das tu correo.</li>
+          <li><strong>Sin nube.</strong> El calendario y el convenio se guardan en tu teléfono y funcionan sin internet.</li>
+          <li><strong>Copia de seguridad.</strong> Cuando cambies de móvil, te llevas todos tus calendarios.</li>
+          <li><strong>Nada se borra de un toque.</strong> Antes de borrar, la app siempre pregunta.</li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="feature-grid">
-          <a class="card" href="https://custodiapp.es/convenio-regulador-custodia-compartida.html">
-            <h3>Convenio regulador integrado</h3>
-            <p>Ten tu convenio dentro de la app y busca rápidamente palabras como vacaciones, Navidad, entregas, recogidas o Semana Santa.</p>
+    <section class="bloque opiniones" id="opiniones">
+      <div class="wrap">
+        <h2>Lo que dicen en Google Play</h2>
+        <div class="citas">
+          <blockquote><p>“Ideal. Me encanta. 100% recomendable.”</p><footer>Cristina</footer></blockquote>
+          <blockquote><p>“Muy práctica y fácil de usar. Recomendable y muy útil para gestionar calendario de custodia y necesidades similares.”</p><footer>Reseña de usuario</footer></blockquote>
+          <blockquote><p>“Herramienta muy práctica para gestionar custodias, vacaciones y organización con los niños. Muy recomendable y evita malentendidos.”</p><footer>Reseña de usuario</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="guias">
+      <div class="wrap">
+        <h2>Guías para tu caso</h2>
+        <div class="guias">
+          <div>
+            <h3>Custodia compartida</h3>
             <ul>
-              <li>Consulta rápida del convenio</li>
-              <li>Búsqueda por palabras clave</li>
-              <li>Calendario y normas en el mismo lugar</li>
+              <li><a href="https://custodiapp.es/custodia-compartida.html">Custodia compartida: visión general</a></li>
+              <li><a href="https://custodiapp.es/calendario-custodia-compartida.html">Calendario de custodia compartida</a></li>
+              <li><a href="https://custodiapp.es/semanas-alternas-custodia.html">Semanas alternas</a></li>
+              <li><a href="https://custodiapp.es/vacaciones-custodia-compartida.html">Vacaciones</a></li>
+              <li><a href="https://custodiapp.es/custodia-compartida-navidad.html">Navidad</a></li>
+              <li><a href="https://custodiapp.es/custodia-compartida-verano.html">Verano</a></li>
+              <li><a href="https://custodiapp.es/custodia-compartida-semana-santa.html">Semana Santa</a></li>
+              <li><a href="https://custodiapp.es/convenio-regulador-custodia-compartida.html">Convenio regulador</a></li>
+              <li><a href="https://custodiapp.es/custodia-compartida-2-2-3.html">Custodia 2-2-3</a></li>
+              <li><a href="https://custodiapp.es/custodia-compartida-2-2-5-5.html">Custodia 2-2-5-5</a></li>
+              <li><a href="https://custodiapp.es/fines-de-semana-alternos-custodia.html">Fines de semana alternos</a></li>
+              <li><a href="https://custodiapp.es/casa-nido-custodia-compartida.html">Casa nido</a></li>
             </ul>
-          </a>
-
-          <a class="card" href="https://custodiapp.es/vacaciones-custodia-compartida.html">
-            <h3>Vacaciones y periodos especiales</h3>
-            <p>Verano, Navidad, Semana Santa y otros periodos organizados con claridad dentro del calendario.</p>
+          </div>
+          <div>
+            <h3>Cuidados y otros repartos</h3>
             <ul>
-              <li>Periodos especiales mejor ordenados</li>
-              <li>Menos cálculo mental</li>
-              <li>Más claridad en fechas clave</li>
+              <li><a href="https://custodiapp.es/turnos-cuidado-padres-mayores-hermanos.html">Un padre mayor entre hermanos</a></li>
+              <li><a href="https://custodiapp.es/turnos-cuidadores-persona-dependiente.html">Cuidadores de una persona dependiente</a></li>
+              <li><a href="https://custodiapp.es/custodia-compartida-mascota.html">Mascota en familias separadas</a></li>
+              <li><a href="https://custodiapp.es/turnos-acompanar-familiar-hospital.html">Turnos para acompañar en el hospital</a></li>
+              <li><a href="https://custodiapp.es/cuadrante-cuidados-familiares.html">Cuadrante de cuidados familiares</a></li>
+              <li><a href="https://custodiapp.es/casa-vacaciones-compartida-turnos.html">Casa de vacaciones compartida</a></li>
             </ul>
-          </a>
-
-          <a class="card" href="https://custodiapp.es/calendario-custodia-compartida.html">
-            <h3>Cambios y excepciones</h3>
-            <p>La vida real no siempre sigue el patrón perfecto. Añade cambios puntuales sin perder la vista general.</p>
-            <ul>
-              <li>Cambios concretos por fecha</li>
-              <li>Notas y excepciones</li>
-              <li>Más control visual</li>
-            </ul>
-          </a>
-
-          <a class="card" href="https://custodiapp.es/semanas-alternas-custodia.html">
-            <h3>Etiquetas que se adaptan a tu forma de verlo</h3>
-            <p>Consulta el calendario como mejor encaje contigo: Con Niñ@s / Sin Niñ@s o Con Papá / Con Mamá.</p>
-            <ul>
-              <li>Más claridad visual</li>
-              <li>Más sentido para cada familia</li>
-              <li>Menos confusión al consultar</li>
-            </ul>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="para-quien">
-      <div class="container">
-        <h2 class="section-title">Para quién es CustodiApp</h2>
-        <p class="section-lead">
-          Pensada para familias que necesitan claridad práctica: turnos de custodia, vacaciones, cambios reales y convenio regulador siempre a mano.
-        </p>
-
-        <div class="audience-grid">
-          <div class="card">
-            <h3>Para madres y padres con custodia compartida</h3>
-            <p>Ten claro de un vistazo qué toca cada día, sin depender de cálculos mentales o mensajes antiguos.</p>
-          </div>
-
-          <div class="card">
-            <h3>Para quienes consultan el convenio a menudo</h3>
-            <p>Busca términos concretos dentro del convenio regulador sin perder tiempo entre páginas, correos o carpetas.</p>
-          </div>
-
-          <div class="card">
-            <h3>Para familias con cambios y excepciones reales</h3>
-            <p>Vacaciones, ajustes puntuales y periodos especiales quedan reflejados sin romper la organización general.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="ahorro">
-      <div class="container">
-        <h2 class="section-title">Qué te ahorra en el día a día</h2>
-        <p class="section-lead">
-          CustodiApp convierte fechas, turnos, vacaciones, excepciones y convenio regulador en una vista más clara, para que no dependas de cálculos mentales ni mensajes desperdigados.
-        </p>
-
-        <div class="pain-grid">
-          <div class="card">
-            <h3>Menos errores</h3>
-            <p>Evita confusiones con semanas alternas, vacaciones, puentes, cambios puntuales y periodos especiales.</p>
-          </div>
-          <div class="card">
-            <h3>Menos cálculo mental</h3>
-            <p>Dejas de contar días, fines de semana, quincenas y rotaciones una y otra vez.</p>
-          </div>
-          <div class="card">
-            <h3>Más control visual</h3>
-            <p>Calendario, excepciones y convenio quedan más ordenados, más visibles y más fáciles de consultar.</p>
-          </div>
+    <section class="final" id="descargar">
+      <div class="wrap final-in">
+        <div class="patron patron-peq" aria-hidden="true">
+          <span class="c"></span><span class="c"></span><span class="s"></span><span class="s"></span><span class="c"></span><span class="c"></span><span class="c"></span>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="segundos">
-      <div class="container">
-        <div class="clarity-panel">
-          <h2>Un vistazo y lo entiendes.</h2>
-          <p>
-            Eso es lo que hace diferente a CustodiApp. No necesitas rehacer cuentas, buscar mensajes antiguos ni interpretar de nuevo el convenio cada vez que aparece una duda con el calendario de custodia.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="opiniones">
-      <div class="container">
-        <h2 class="section-title">Opiniones de quienes la usan</h2>
-        <p class="section-lead">
-          Opiniones reales publicadas en Google Play.
-        </p>
-
-        <div class="reviews-grid">
-          <div class="card">
-            <div class="review-quote">“Ideal. Me encanta. 100% recomendable.”</div>
-            <div class="review-source">— Cristina · reseña en Google Play</div>
-          </div>
-
-          <div class="card">
-            <div class="review-quote">“Muy práctica y fácil de usar. Recomendable y muy útil para gestionar calendario de custodia y necesidades similares.”</div>
-            <div class="review-source">— Reseña de usuario</div>
-          </div>
-
-          <div class="card">
-            <div class="review-quote">“Herramienta muy práctica para gestionar custodias, vacaciones y organización con los niños. Muy recomendable y evita malentendidos.”</div>
-            <div class="review-source">— Reseña de usuario</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="guias">
-      <div class="container">
-        <h2 class="section-title">Guías y situaciones habituales</h2>
-        <p class="section-lead">
-          Si quieres resolver un caso concreto o entender mejor cómo encaja la app en tu situación, aquí tienes acceso rápido a las páginas más útiles.
-        </p>
-
-        <div class="guides-grid">
-          <a class="guide-card" href="https://custodiapp.es/custodia-compartida.html">
-            <strong>Custodia compartida</strong>
-            <span>Visión general y acceso a todas las guías y recursos principales.</span>
+        <h2>Deja de hacer cuentas</h2>
+        <p>Descárgala, pon tu patrón y mira tu año entero.</p>
+        <div class="tiendas">
+          <a class="tienda" href="https://play.google.com/store/apps/details?id=com.custodiapp.app" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
+            <span><small>Disponible en</small>Google Play</span>
           </a>
-
-          <a class="guide-card" href="https://custodiapp.es/calendario-custodia-compartida.html">
-            <strong>Calendario de custodia compartida</strong>
-            <span>Explicación clara, capturas y acceso directo a la app.</span>
-          </a>
-
-          <a class="guide-card" href="https://custodiapp.es/semanas-alternas-custodia.html">
-            <strong>Semanas alternas</strong>
-            <span>Cómo organizar y entender el patrón anual con claridad.</span>
-          </a>
-
-          <a class="guide-card" href="https://custodiapp.es/vacaciones-custodia-compartida.html">
-            <strong>Vacaciones en custodia compartida</strong>
-            <span>Verano, Navidad, Semana Santa y excepciones explicadas de forma visual.</span>
-          </a>
-
-          <a class="guide-card" href="https://custodiapp.es/custodia-compartida-navidad.html">
-            <strong>Custodia compartida en Navidad</strong>
-            <span>Bloques navideños, cambios y periodos especiales sin liarte con las fechas.</span>
-          </a>
-
-          <a class="guide-card" href="https://custodiapp.es/custodia-compartida-verano.html">
-            <strong>Custodia compartida en verano</strong>
-            <span>Quincenas, bloques y vacaciones escolares organizados con claridad.</span>
-          </a>
-
-          <a class="guide-card" href="https://custodiapp.es/custodia-compartida-semana-santa.html">
-            <strong>Custodia compartida en Semana Santa</strong>
-            <span>Periodos cortos y excepciones resueltos de forma simple.</span>
-          </a>
-
-          <a class="guide-card" href="https://custodiapp.es/convenio-regulador-custodia-compartida.html">
-            <strong>Convenio regulador</strong>
-            <span>Cómo tener el convenio a mano junto al calendario de custodia.</span>
+          <a class="tienda" href="https://apps.apple.com/es/app/custodiapp/id6761027424" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            <span><small>Disponible en</small>App Store</span>
           </a>
         </div>
-      </div>
-    </section>
-
-    <section class="final-cta" id="descargar">
-      <div class="container">
-        <div class="cta-panel">
-          <h2>Menos dudas. Menos líos. Más claridad.</h2>
-          <p>
-            CustodiApp reúne en una sola app el calendario de custodia, las vacaciones, las excepciones y el convenio regulador. Disponible en iPhone y Android con pago único, sin cuotas ni mensualidades.
-          </p>
-          <div class="cta-row">
-            <a class="store-btn" href="https://apps.apple.com/es/app/custodiapp/id6761027424" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-              <div class="text-col">
-                <span class="text-top">DISPONIBLE EN</span>
-                <span class="text-bottom">App Store</span>
-              </div>
-            </a>
-            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.custodiapp.app" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
-              <div class="text-col">
-                <span class="text-top">DISPONIBLE EN</span>
-                <span class="text-bottom">Google Play</span>
-              </div>
-            </a>
-          </div>
-          <div class="microproof">Pago único · Sin mensualidades · Disponible en iPhone y Android</div>
-        </div>
+        <p class="precio">Pago único: <strong>2,99 €</strong> en Android y <strong>3,99 €</strong> en iPhone.</p>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div>© <span id="year"></span> CustodiApp · Las Palmas de Gran Canaria</div>
-      <div class="footer-links">
-        <a href="privacy.html">Política de privacidad</a> · <a href="https://custodiapp.es/aviso-legal.html">Aviso legal</a>
-        <a href="#guias">Guías útiles</a>
-        <a href="mailto:soporte@custodiapp.es">soporte@custodiapp.es</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <footer class="pie"><div class="pie-in"><div class="pie-marca"><img src="byvenero-logo-oscuro.svg" width="190" height="75" alt="by Venero" /></div><p class="pie-firma">CustodiApp es una app de by Venero, hecha en Gran Canaria.</p><p class="pie-enlaces"><a href="https://custodiapp.es/">Inicio</a><a href="https://custodiapp.es/privacy.html">Política de privacidad</a><a href="https://custodiapp.es/aviso-legal.html">Aviso legal</a><a href="mailto:soporte@custodiapp.es">soporte@custodiapp.es</a><a href="https://custodiapp.es/en/" hreflang="en" lang="en">English version</a></p><p class="pie-copy">© 2026 Javier Martínez Venero · by Venero</p></div></footer>
 </body>
 </html>

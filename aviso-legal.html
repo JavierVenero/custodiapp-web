@@ -5,62 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Aviso legal | CustodiApp</title>
   <meta name="description" content="Aviso legal de CustodiApp" />
-  <style>
-    :root{
-      --bg:#0b1020;
-      --text:rgba(255,255,255,.92);
-      --muted:rgba(255,255,255,.72);
-      --card:rgba(255,255,255,.06);
-      --stroke:rgba(255,255,255,.12);
-      --radius:18px;
-      --max: 860px;
-      --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
-      --grad: linear-gradient(135deg,#2d5cff 0%, #12c2c8 45%, #8adf41 100%);
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:var(--font);
-      background: var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    .wrap{max-width:var(--max); margin:0 auto; padding:34px 18px 70px}
-    .top{display:flex; align-items:center; gap:12px; margin-bottom:18px}
-    .logo{
-      width:44px;height:44px;border-radius:14px;background:var(--grad);
-      box-shadow:0 12px 30px rgba(0,0,0,.35);
-      display:grid;place-items:center;overflow:hidden;flex:0 0 44px;
-    }
-    .logo img{width:44px;height:44px;display:block}
-    h1{margin:0;font-size:20px;letter-spacing:-.2px}
-    .card{
-      margin-top:14px;
-      border:1px solid var(--stroke);
-      background: var(--card);
-      border-radius: var(--radius);
-      padding:18px;
-    }
-    h2{margin:18px 0 10px;font-size:16px}
-    p,li{color:var(--muted); line-height:1.55; font-size:14px}
-    a{color:inherit}
-    .back{display:inline-block;margin-top:16px;color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18)}
-  </style>
+  <link rel="stylesheet" href="estilo.css" />
 </head>
-<body>
-  <div class="wrap">
-    <div class="top">
-      <div class="logo" aria-hidden="true">
-        <img src="custodiapp_logo_oficial.png" alt="CustodiApp" onerror="this.style.display='none'">
-      </div>
-      <div>
-        <h1>Aviso legal</h1>
-        <div style="color:rgba(255,255,255,.58); font-size:12.5px; margin-top:3px;">CustodiApp · custodiapp.es</div>
-      </div>
-    </div>
-
-    <div class="card">
+<body class="guia">
+  <header class="cab"><div class="cab-in"><a class="marca" href="https://custodiapp.es/" aria-label="CustodiApp by Venero, inicio"><img src="logo-192.png" width="34" height="41" alt="" /><span class="marca-txt"><span class="marca-nombre">CustodiApp</span><img class="marca-firma" src="byvenero-firma.svg" width="64" height="18" alt="by Venero" /></span></a><a class="btn-cab" href="https://custodiapp.es/#descargar">Descargar</a></div></header>
+  <main class="legal">
+    <h1>Aviso legal</h1>
+    <div>
       <h2>Identificación</h2>
       <p>Titular: Javier Martínez Venero. NIF: 44310353W. Domicilio: Calle Capitán Eliseo López Orduña 24, 35015 Las Palmas de Gran Canaria. Correo: <a href="mailto:soporte@custodiapp.es">soporte@custodiapp.es</a>.</p>
       <h2>Objeto</h2>
@@ -70,8 +21,9 @@
       <h2>Privacidad y condiciones</h2>
       <p>Consulta la <a href="privacy.html">política de privacidad</a>.</p>
       <p>Fecha de actualización: 4 de diciembre de 2026.</p>
-      <a class="back" href="./index.html">← Volver</a>
+      <a class="back" href="https://custodiapp.es/">← Volver</a>
     </div>
-  </div>
+  </main>
+<footer class="pie"><div class="pie-in"><div class="pie-marca"><img src="byvenero-logo-oscuro.svg" width="190" height="75" alt="by Venero" /></div><p class="pie-firma">CustodiApp es una app de by Venero, hecha en Gran Canaria.</p><p class="pie-enlaces"><a href="https://custodiapp.es/">Inicio</a><a href="https://custodiapp.es/privacy.html">Política de privacidad</a><a href="https://custodiapp.es/aviso-legal.html">Aviso legal</a><a href="mailto:soporte@custodiapp.es">soporte@custodiapp.es</a></p><p class="pie-copy">© 2026 Javier Martínez Venero · by Venero</p></div></footer>
 </body>
 </html>

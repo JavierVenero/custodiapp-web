@@ -1,0 +1,182 @@
+/* CustodiApp by Venero · estilo común de la web */
+:root{
+  --azul:#2D408F;--azul-osc:#1E2B66;--verde:#2E7D32;--naranja:#F57C00;
+  --tinta:#1A2340;--gris:#55607A;--papel:#F6F7FB;--linea:#DDE2EE;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Noto Serif",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+/* cabecera y pie comunes (también en la portada) */
+.cab{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--linea)}
+.cab-in{max-width:1080px;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.cab .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.cab .marca img{width:34px;height:auto;flex:none}
+.marca-txt{display:flex;flex-direction:column;line-height:1.05}
+.marca-nombre{font-family:var(--serif);font-weight:700;font-size:1.32rem;color:var(--azul-osc)}
+.marca-firma{display:block;width:64px;height:auto;margin-top:4px}
+.cab .btn-cab{display:inline-flex;align-items:center;background:var(--azul);color:#fff;text-decoration:none;font-family:var(--sans);font-weight:700;font-size:.95rem;padding:10px 16px;border-radius:12px}
+.cab .btn-cab:hover{background:var(--azul-osc)}
+
+.pie{background:#1F2A44;padding:40px 0 44px;font-family:var(--sans);font-size:.92rem;color:#C9D0E0}
+.pie-in{max-width:1080px;margin:0 auto;padding:0 22px;display:grid;gap:14px}
+.pie p{margin:0}
+.pie-marca img{width:190px;height:auto;display:block}
+.pie-firma{color:#FFF8F1;font-size:1rem}
+.pie-enlaces{display:flex;flex-wrap:wrap;gap:8px 20px}
+.pie a{color:#FFF8F1}
+.pie a:hover{color:#E07A2E}
+
+.tiendas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.tienda{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff!important;text-decoration:none;border-radius:12px;padding:9px 18px 9px 14px;min-height:54px;font-family:var(--sans)}
+.tienda svg{width:24px;height:24px;fill:#fff;flex:none}
+.tienda span{display:flex;flex-direction:column;font-weight:600;font-size:1.15rem;line-height:1.1}
+.tienda small{font-size:.7rem;font-weight:500;opacity:.85}
+.tienda:hover{background:#222}
+.precio{margin-top:12px;font-size:.98rem;color:var(--gris)}
+.precio strong{color:var(--tinta)}
+a:focus-visible,.tienda:focus-visible,.btn-cab:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:8px}
+
+/* páginas de guía */
+body.guia{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased}
+.guia *{box-sizing:border-box}
+.guia img{max-width:100%}
+.guia a{color:var(--azul)}
+.guia h1,.guia h2,.guia h3{font-family:var(--serif);color:var(--azul-osc);font-weight:700;letter-spacing:-.01em;margin:0}
+.guia h1{font-size:clamp(1.95rem,6.6vw,3.1rem);line-height:1.08;max-width:20ch}
+.guia h2{font-size:clamp(1.45rem,4.6vw,2rem);line-height:1.2;max-width:28ch}
+.guia h3{font-size:1.15rem;line-height:1.3}
+.guia p{margin:12px 0 0;max-width:62ch}
+.guia .wrap,.guia .container{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* elementos antiguos que ya no se muestran */
+.guia .pill,.guia .pillRow,.guia .pills,.guia .eyebrow,.guia .price-pill,.guia .brandMini,.guia .top-nav,.guia .top-actions,.guia .app-store-badge{display:none!important}
+
+/* portada de cada guía */
+.guia .hero{background:var(--papel);padding:44px 0 52px}
+.guia .heroCard,.guia .heroInner,.guia .heroGrid,.guia .hero-grid{display:grid;gap:30px;background:none;border:0;box-shadow:none;padding:0}
+.guia .sub,.guia .hero-lead{font-size:1.1rem;color:var(--gris);margin-top:16px;max-width:40ch}
+.guia .heroSide{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:22px}
+.guia .miniLabel{font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--azul-osc)}
+.guia .miniList{display:grid;gap:12px;margin-top:14px}
+.guia .miniItem{position:relative;padding-left:28px;color:var(--tinta)}
+.guia .miniItem::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:4px;background:var(--verde)}
+.guia .miniItem:nth-child(even)::before{background:var(--naranja)}
+.guia .microproof{margin-top:12px;color:var(--gris);font-size:.98rem}
+
+/* botones antiguos convertidos en enlaces claros */
+.guia .cta,.guia .btnRow,.guia .hero-actions,.guia .cta-row,.guia .store-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.guia .btnGhost,.guia .btn-secondary,.guia .btn2{display:inline-flex;align-items:center;padding:12px 18px;border:2px solid var(--azul);border-radius:12px;color:var(--azul);font-weight:700;text-decoration:none;background:#fff}
+.guia .btnGhost:hover,.guia .btn-secondary:hover,.guia .btn2:hover{background:var(--azul);color:#fff}
+.guia .btnPrimary,.guia .btn-primary{display:inline-flex;align-items:center;padding:12px 18px;border-radius:12px;background:var(--azul);color:#fff;font-weight:700;text-decoration:none}
+.guia .store-btn{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;text-decoration:none;border-radius:12px;padding:9px 18px 9px 14px;min-height:54px}
+.guia .store-btn svg{width:24px;height:24px;fill:#fff}
+.guia .store-btn .text-col{display:flex;flex-direction:column;line-height:1.1}
+.guia .store-btn .text-top{font-size:.7rem;opacity:.85;text-transform:none}
+.guia .store-btn .text-bottom{font-size:1.15rem;font-weight:600}
+
+/* móvil con captura */
+.guia .movil{margin:0;width:min(78%,300px);justify-self:center;border-radius:34px;padding:9px;background:var(--tinta);box-shadow:0 30px 60px -20px rgba(26,35,64,.45)}
+.guia .movil img{display:block;width:100%;height:auto;border-radius:26px;background:#fff}
+
+/* cuerpo */
+.guia main.section,.guia .section{padding:56px 0}
+.guia main .section{padding:28px 0}
+.guia .problem{max-width:68ch}
+.guia .card{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+.guia .grid2,.guia .grid{display:grid;gap:34px;margin-top:40px!important}
+.guia .card ul,.guia .feat ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.guia .card li{position:relative;padding-left:28px}
+.guia .card li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:4px;background:var(--verde)}
+.guia .card li:nth-child(even)::before{background:var(--naranja)}
+.guia a.card{display:block;text-decoration:none;padding:16px 0;border-bottom:1px solid var(--linea)}
+.guia a.card h3{color:var(--azul)}
+.guia a.card p{color:var(--gris);margin-top:4px}
+.guia .grid > div.card h3{margin-top:0}
+.guia .grid > div.card p{color:var(--gris);margin-top:6px}
+.guia .panel{border-left:4px solid var(--verde);padding-left:18px}
+.guia .section-title{margin-bottom:0}
+.guia .section-lead{color:var(--gris)}
+.guia .mini{display:block;color:var(--gris);font-size:.95rem;margin-top:12px}
+
+.guia .faq{display:grid;gap:26px;margin-top:48px;padding-top:36px;border-top:1px solid var(--linea)}
+.guia .faqItem p{color:var(--gris);margin-top:6px}
+
+.guia .links,.guia .guides-grid{display:grid;gap:0;margin-top:40px;border-top:1px solid var(--linea)}
+.guia .linkCard,.guia .guide-card{display:block;padding:14px 30px 14px 0;border-bottom:1px solid var(--linea);text-decoration:none;font-weight:600;color:var(--azul);position:relative;background:none}
+.guia .guide-card strong{display:block}
+.guia .guide-card span{display:block;font-weight:400;color:var(--gris);font-size:.95rem;margin-top:2px}
+.guia .linkCard::after,.guia .guide-card::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-top:2px solid var(--azul);border-right:2px solid var(--azul);transform:translateY(-50%) rotate(45deg)}
+
+.guia .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.guia .shot{margin:0}
+.guia .shot img{border-radius:14px;border:1px solid var(--linea)}
+.guia .shot figcaption{font-size:.85rem;color:var(--gris);margin-top:6px}
+.guia .hero-card{display:grid;gap:12px;justify-items:center}
+.guia .screen-main img{max-height:520px;width:auto;border-radius:18px;border:1px solid var(--linea)}
+.guia .screen-thumbs{display:flex;gap:8px}
+.guia .screen-thumbs button{border:2px solid transparent;border-radius:10px;padding:0;background:none;width:64px;cursor:pointer;overflow:hidden}
+.guia .screen-thumbs button.active{border-color:var(--azul)}
+
+/* cierre */
+.guia .final,.guia .final-cta{background:var(--papel);padding:64px 0;text-align:center}
+.guia .finalCard,.guia .cta-panel{background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;align-items:center}
+.guia .finalCard h2,.guia .cta-panel h2{margin:0 auto}
+.guia .finalCard p,.guia .cta-panel p{margin-left:auto;margin-right:auto;color:var(--gris)}
+.guia .final .tiendas,.guia .final-cta .tiendas,.guia .final .cta,.guia .cta-row{justify-content:center}
+
+/* páginas sencillas (plantilla, Excel, privacidad, aviso legal) */
+.guia .box{background:var(--papel);border-radius:16px;padding:22px;margin-top:26px}
+.guia .box .btn{display:inline-flex;margin:8px 8px 0 0;padding:12px 18px;border-radius:12px;background:var(--azul);color:#fff;font-weight:700;text-decoration:none}
+.guia .legal{max-width:760px;margin:0 auto;padding:44px 22px 56px}
+.guia .legal h2{font-size:1.35rem;margin-top:30px}
+.guia .legal ul{padding-left:20px}
+.guia .legal li{margin-top:6px}
+.guia .back{display:inline-block;margin-top:30px;font-weight:600}
+
+@media (min-width:860px){
+  body.guia{font-size:18px}
+  .guia .hero{padding:72px 0 80px}
+  .guia .heroGrid,.guia .hero-grid,.guia .heroInner{grid-template-columns:1.25fr .75fr;align-items:center;gap:56px}
+  .guia .grid2,.guia .grid{grid-template-columns:1fr 1fr;gap:40px 56px}
+  .guia .faq{grid-template-columns:1fr 1fr;gap:34px 56px}
+  .guia .links{grid-template-columns:repeat(3,1fr);column-gap:28px}
+  .guia .guides-grid{grid-template-columns:1fr 1fr;column-gap:40px}
+  .guia main.section,.guia .section{padding:80px 0}
+  .pie-in{grid-template-columns:auto 1fr;align-items:center;column-gap:40px}
+  .pie-marca{grid-row:span 3}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.guia .cta .tiendas,.guia .btnRow .tiendas,.guia .hero-actions .tiendas,.guia .cta-row .tiendas,.guia .store-row .tiendas{margin-top:0}
+.guia .cta .precio,.guia .btnRow .precio,.guia .hero-actions .precio,.guia .cta-row .precio,.guia .store-row .precio{flex-basis:100%;margin-top:0}
+.guia > .wrap{padding-top:40px;padding-bottom:56px}
+.guia .legal h1{margin-bottom:14px}
+.cab .marca img.marca-firma{width:72px;height:auto}
+.guia .pie a,.pie .pie-enlaces a{color:#FFF8F1}
+.guia .pie a:hover{color:#E07A2E}
+.guia .pie p{max-width:none;margin:0}
+.guia .cta .precio,.guia .btnRow .precio,.guia .hero-actions .precio,.guia .cta-row .precio,.guia .store-row .precio{max-width:none;width:100%}
+.guia .final .precio,.guia .final-cta .precio{text-align:center}
+.cab-der{display:flex;align-items:center;gap:14px}
+.cab .cab-idioma{font-family:var(--sans);font-size:.9rem;font-weight:600;color:var(--azul);text-decoration:none}
+.cab .cab-idioma:hover{text-decoration:underline}
+@media (max-width:400px){
+  .cab-in{padding:0 14px;gap:8px}
+  .cab-der{gap:10px}
+  .cab .btn-cab{padding:9px 12px;font-size:.9rem}
+  .marca-nombre{font-size:1.2rem}
+}
+/* pauta de dos semanas en las guías de patrones */
+.guia .pauta{margin:0;background:#fff;border:1px solid var(--linea);border-radius:18px;padding:20px;display:grid;gap:10px;align-self:center}
+.guia .pauta-fila{display:grid;grid-template-columns:4.2em repeat(7,1fr);gap:6px;align-items:center}
+.guia .pauta-sem{font-size:.8rem;color:var(--gris);font-weight:600}
+.guia .pauta-fila span.c,.guia .pauta-fila span.s{aspect-ratio:1;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:var(--serif);font-size:1.05rem}
+.guia .pauta .c{background:var(--verde)}
+.guia .pauta .s{background:var(--naranja)}
+.guia .pauta figcaption{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;font-size:.9rem;color:var(--gris)}
+.guia .pauta-ley{display:inline-flex;align-items:center;gap:8px;background:none!important}
+.guia .pauta-ley::before{content:"";width:14px;height:14px;border-radius:4px}
+.guia .pauta-ley.c::before{background:var(--verde)}
+.guia .pauta-ley.s::before{background:var(--naranja)}
+.nota-ios{font-size:.9rem;color:var(--gris);margin-top:6px}
+.cuidados .nota-ios{color:#B9C3E3}
+.guia .cta .nota-ios{flex-basis:100%;margin-top:0}

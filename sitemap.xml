@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://custodiapp.es/</loc>
-    <lastmod>2026-02-20</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://custodiapp.es/custodia-compartida.html</loc>
-    <lastmod>2026-03-07</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -71,8 +71,111 @@
     <loc>https://custodiapp.es/excel-custodia-compartida.html</loc>
   </url>
 
+
+  <url>
+    <loc>https://custodiapp.es/turnos-cuidado-padres-mayores-hermanos.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://custodiapp.es/turnos-cuidadores-persona-dependiente.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://custodiapp.es/casa-nido-custodia-compartida.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://custodiapp.es/custodia-compartida-mascota.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://custodiapp.es/casa-vacaciones-compartida-turnos.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
   <url>
     <loc>https://custodiapp.es/aviso-legal.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/en/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/en/shared-custody-calendar.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/en/alternating-weeks-custody-schedule.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/en/custody-holiday-schedule.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/en/parenting-plan-calendar.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/en/caring-for-elderly-parent-siblings.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/en/caregiver-shift-schedule.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/custodia-compartida-2-2-3.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/custodia-compartida-2-2-5-5.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/fines-de-semana-alternos-custodia.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/turnos-acompanar-familiar-hospital.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/cuadrante-cuidados-familiares.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/en/2-2-3-custody-schedule.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/en/2-2-5-5-custody-schedule.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/en/alternating-weekends-custody-schedule.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/en/hospital-visit-rota-family.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://custodiapp.es/en/family-care-rota-template.html</loc>
     <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>
