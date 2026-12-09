@@ -185,6 +185,7 @@
     /* portada 2.0: custodia arriba + todo lo nuevo a la vista */
     .sello-nuevo{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:6px 14px 6px 6px;background:#fff;border:1px solid var(--linea);border-radius:999px;font-size:.88rem;font-weight:600;color:var(--azul-osc)}
     .sello-nuevo span{background:var(--naranja);color:#fff;border-radius:999px;padding:3px 10px;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+    .hero2{overflow:hidden}
     .hero2 h1{max-width:19ch}
     .h1-extra{display:block;color:var(--naranja);font-size:.72em;line-height:1.12;margin-top:.25em}
     .hero2 .entradilla{max-width:44ch}
@@ -234,11 +235,14 @@
     @media (min-width:860px){
       .hero2 .hero-in{padding-top:56px;padding-bottom:64px;align-items:center}
       .abanico{height:560px;overflow:visible}
-      .hero2 h1{font-size:clamp(2.2rem,4.2vw,3.15rem)}
+      .hero2 .hero-in{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px}
+      .hero2 .hero-texto{position:relative;z-index:4;min-width:0}
+      .hero2 h1{font-size:clamp(2rem,3.6vw,2.9rem);max-width:none}
+      .h1-extra{max-width:22ch}
       .abanico .movil{width:220px}
       .abanico .m-centro{width:262px;top:0}
-      .abanico .m-izq{left:-36px;top:70px;transform:rotate(-9deg)}
-      .abanico .m-der{right:-36px;top:70px;transform:rotate(9deg)}
+      .abanico .m-izq{left:-8px;top:70px;transform:rotate(-9deg)}
+      .abanico .m-der{right:-8px;top:70px;transform:rotate(9deg)}
       .nov-grid{grid-template-columns:repeat(3,1fr);gap:18px}
       .nov-grid li{padding:22px 22px}
     }
