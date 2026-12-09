@@ -182,74 +182,81 @@
   </script>
 
   <style>
-    /* portada 2.0: custodia arriba + todo lo nuevo a la vista */
-    .sello-nuevo{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:6px 14px 6px 6px;background:#fff;border:1px solid var(--linea);border-radius:999px;font-size:.88rem;font-weight:600;color:var(--azul-osc)}
-    .sello-nuevo span{background:var(--naranja);color:#fff;border-radius:999px;padding:3px 10px;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
-    .hero2{overflow:hidden}
-    .hero2 h1{max-width:19ch}
-    .h1-extra{display:block;color:var(--naranja);font-size:.72em;line-height:1.12;margin-top:.25em}
-    .hero2 .entradilla{max-width:44ch}
-    .usos{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-    .usos a{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;background:#fff;border:1px solid var(--linea);border-radius:999px;font-size:.92rem;font-weight:600;color:var(--tinta);text-decoration:none;transition:border-color .15s,transform .15s}
-    .usos a:hover{border-color:var(--azul);transform:translateY(-1px)}
+    /* ===== Portada 2.0 ===== */
+    .hero2{background:radial-gradient(1200px 500px at 85% 10%,#E7ECFA 0,rgba(231,236,250,0) 60%),var(--papel);overflow:hidden}
+    .hero2 .hero-in{padding-top:36px;padding-bottom:56px}
+    .sello-nuevo{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:5px 14px 5px 5px;background:#fff;border:1px solid var(--linea);border-radius:999px;font-size:.88rem;font-weight:600;color:var(--azul-osc);box-shadow:0 2px 8px -4px rgba(26,35,64,.2)}
+    .sello-nuevo span{background:var(--naranja);color:#fff;border-radius:999px;padding:3px 10px;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
+    .hero2 h1{max-width:17ch}
+    .hero2 h1 em{font-style:normal;color:var(--naranja)}
+    .hero2 .entradilla{max-width:42ch}
+    .usos{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+    .usos a{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;background:#fff;border:1px solid var(--linea);border-radius:999px;font-size:.92rem;font-weight:600;color:var(--tinta);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+    .usos a:hover{border-color:var(--azul);box-shadow:0 4px 12px -6px rgba(45,64,143,.5)}
     .usos a::before{content:"";width:12px;height:12px;border-radius:4px;flex:none;background:var(--c,#999)}
-    .u1{--c:linear-gradient(135deg,#2E7D32 50%,#F57C00 50%)}
-    .u2{--c:#2F6FE0}.u3{--c:#8E3FB5}.u4{--c:#C2185B}.u5{--c:#00897B}.u6{--c:#5D6B8A}
-    .hero2 .tiendas{margin-top:24px}
-    .hero2 .atajos{font-size:.9rem;margin-top:12px}
+    .u1{--c:linear-gradient(135deg,#2E7D32 50%,#F57C00 50%)}.u2{--c:#2F6FE0}.u3{--c:#8E3FB5}.u4{--c:#C2185B}.u5{--c:#00897B}.u6{--c:#5D6B8A}
 
-    .abanico{position:relative;height:470px;overflow:hidden;display:block;padding-top:6px}
-    .abanico .movil{position:absolute;top:10px;margin:0;width:min(52%,250px);border-radius:30px;padding:8px}
-    .abanico .movil img{border-radius:23px}
-    .abanico .m-centro{left:50%;transform:translateX(-50%);z-index:3;width:min(60%,280px)}
-    .abanico .m-izq{left:2%;top:46px;transform:rotate(-7deg);z-index:1;opacity:.97}
-    .abanico .m-der{right:2%;top:46px;transform:rotate(7deg);z-index:2;opacity:.97}
-    .abanico figcaption{position:absolute;left:50%;transform:translateX(-50%);top:-2px;white-space:nowrap;background:var(--azul-osc);color:#fff;font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(26,35,64,.5)}
-    .abanico .m-izq figcaption{left:14px;transform:none;top:14px}
-    .abanico .m-der figcaption{left:auto;right:14px;transform:none;top:14px}
-    .abanico .m-centro figcaption{background:var(--verde)}
-    .abanico .m-der figcaption{background:#2F6FE0}
-    .abanico .m-izq figcaption{background:var(--naranja)}
+    .escena{position:relative;display:flex;justify-content:center;align-items:flex-start;padding:10px 0 0;min-height:0}
+    .escena::before{content:"";position:absolute;left:50%;top:40px;transform:translateX(-50%);width:min(92%,420px);aspect-ratio:1;border-radius:48px;background:
+      linear-gradient(135deg,rgba(46,125,50,.16),rgba(245,124,0,.16));}
+    .escena .movil{position:relative;z-index:1;width:min(70%,290px);margin:0}
+    .flota{position:absolute;z-index:2;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:10px 13px;box-shadow:0 14px 30px -14px rgba(26,35,64,.45);font-size:.84rem;line-height:1.3;color:var(--tinta);width:170px}
+    .flota b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700;margin-bottom:3px}
+    .flota .pt{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+    .f1{left:0;top:150px}
+    .f2{right:0;top:300px}
+    .f3{left:0;top:430px}
+    .f3{border-color:#F7C48C;background:#FFF8EF}
 
-    .novedades{padding:64px 0 24px}
-    .novedades .pre{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--naranja);margin-bottom:10px}
-    .nov-grid{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px;grid-template-columns:1fr 1fr}
-    .nov-grid li{background:var(--papel);border:1px solid var(--linea);border-radius:18px;padding:18px 16px}
-    .nov-grid h3{font-size:1.05rem;margin-top:12px}
-    .nov-grid p{margin-top:6px;font-size:.92rem;color:var(--gris);line-height:1.45}
-    .ico{height:30px;display:flex;align-items:center;gap:4px}
-    .ico i{display:block;border-radius:5px}
-    .ico-cal i{width:30px;height:12px;border-radius:999px;background:var(--azul)}
-    .ico-cal i+i{background:#fff;border:2px solid var(--azul)}
-    .ico-tur{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}
-    .ico-tur i{width:34px;height:6px;border-radius:3px;background:#2F6FE0}
-    .ico-tur i:nth-child(2){background:#8E3FB5}
-    .ico-age i{width:26px;height:26px;background:#FFF4E5;border:2px solid var(--naranja);position:relative}
-    .ico-age i::after{content:"!";position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--naranja);font-size:.9rem}
-    .ico-int i{width:28px;height:28px;background:linear-gradient(135deg,var(--verde) 50%,var(--naranja) 50%)}
-    .ico-idi{font-weight:800;font-size:.85rem;color:var(--azul)}
-    .ico-idi b{background:var(--azul);color:#fff;border-radius:6px;padding:3px 6px}
-    .ico-idi b+b{background:#fff;color:var(--azul);border:2px solid var(--azul);padding:1px 5px}
-    .ico-cop i{width:22px;height:28px;background:var(--verde);border-radius:4px;box-shadow:6px -5px 0 -1px #A5D6A7}
+    /* Elige qué organizar */
+    .organiza{padding:80px 0}
+    .pre{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--naranja);margin-bottom:10px}
+    .pestanas{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:6px;background:var(--papel);border:1px solid var(--linea);border-radius:16px;width:max-content;max-width:100%}
+    .pestanas button{font:inherit;font-size:.95rem;font-weight:700;color:var(--azul-osc);background:transparent;border:0;border-radius:11px;padding:10px 16px;cursor:pointer}
+    .pestanas button[aria-selected="true"]{background:var(--azul);color:#fff;box-shadow:0 6px 14px -8px rgba(45,64,143,.8)}
+    .pestanas button:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+    .panel{display:grid;gap:36px;margin-top:36px;align-items:center}
+    .panel[hidden]{display:none}
+    .panel h3{font-size:1.6rem}
+    .panel p{margin-top:12px;color:var(--gris);max-width:44ch}
+    .panel ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+    .panel li{position:relative;padding-left:28px;color:var(--tinta)}
+    .panel li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:4px;background:var(--verde)}
+    .panel li:nth-child(even)::before{background:var(--naranja)}
+    .panel .duda-enlace{margin-top:18px}
+    .panel .movil{width:min(76%,300px);margin:0 auto}
+
+    /* Novedades */
+    .novedades{padding:80px 0;background:var(--azul-osc);color:#DDE3F5}
+    .novedades h2{color:#fff}
+    .novedades .pre{color:#FFB46B}
+    .nov-grid{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:14px;grid-template-columns:1fr}
+    .nov-grid li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:start}
+    .nov-grid h3{color:#fff;font-size:1.08rem;grid-column:2}
+    .nov-grid p{grid-column:2;font-size:.94rem;color:#C3CCE8;line-height:1.45}
+    .ico{grid-row:span 2;width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center}
+    .ico svg{width:24px;height:24px}
+    .nota-ya{margin-top:26px;color:#B9C3E3;font-size:.95rem}
 
     @media (min-width:860px){
-      .hero2 .hero-in{padding-top:56px;padding-bottom:64px;align-items:center}
-      .abanico{height:560px;overflow:visible}
-      .hero2 .hero-in{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px}
-      .hero2 .hero-texto{position:relative;z-index:4;min-width:0}
-      .hero2 h1{font-size:clamp(2rem,3.6vw,2.9rem);max-width:none}
-      .h1-extra{max-width:22ch}
-      .abanico .movil{width:220px}
-      .abanico .m-centro{width:262px;top:0}
-      .abanico .m-izq{left:-8px;top:70px;transform:rotate(-9deg)}
-      .abanico .m-der{right:-8px;top:70px;transform:rotate(9deg)}
+      .hero2 .hero-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;padding-top:64px;padding-bottom:80px;align-items:center}
+      .hero2 h1{font-size:clamp(2.3rem,4vw,3.3rem)}
+      .escena{min-height:600px}
+      .escena .movil{width:290px}
+      .escena::before{top:70px}
+      .panel{grid-template-columns:1fr 1fr;gap:56px}
+      .organiza,.novedades{padding:104px 0}
       .nov-grid{grid-template-columns:repeat(3,1fr);gap:18px}
-      .nov-grid li{padding:22px 22px}
     }
-    @media (max-width:420px){
-      .abanico{height:400px}
-      .abanico .movil{width:47%}
-      .abanico .m-centro{width:58%}
+    @media (max-width:859px){
+      .hero2 .hero-in{gap:28px}
+      .escena{height:470px;overflow:hidden}
+      .escena .movil{border-bottom-left-radius:0;border-bottom-right-radius:0}
+      .f1{left:0;top:120px}
+      .f2{right:0;top:290px}
+      .flota{width:150px}
+      .f3{display:none}
+      .flota{font-size:.78rem;padding:8px 10px}
     }
   </style>
 </head>
@@ -261,34 +268,47 @@
       <div class="wrap hero-in">
         <div class="hero-texto">
           <p class="sello-nuevo"><span>New</span> CustodiApp 2.0 is here</p>
-          <h1>Your shared custody calendar, clear at a glance. <span class="h1-extra">And now, everything your family shares.</span></h1>
-          <p class="entradilla">Alternate weeks, holidays and your parenting plan in green and orange, as always. And now also care rotas for your parents, a dependent relative or a hospital stay. All together in <strong>My agenda</strong>.</p>
-          <ul class="usos" aria-label="What you can use it for"><li><a class="u1" href="/en/shared-custody-calendar.html">Kids</a></li><li><a class="u2" href="/en/caring-for-elderly-parent-siblings.html">Elderly parents</a></li><li><a class="u3" href="/en/caregiver-shift-schedule.html">Dependent relative</a></li><li><a class="u4" href="/en/hospital-visit-rota-family.html">Hospital stays</a></li><li><a class="u5" href="/en/family-care-rota-template.html">Family care rota</a></li><li><a class="u6" href="/en/parenting-plan-calendar.html">Parenting plan</a></li></ul>
+          <h1>Shared custody and care rotas, <em>clear at a glance</em></h1>
+          <p class="entradilla">Your kids’ calendar in green and orange, as always. And now, in the same app, care rotas for your parents, a dependent relative, the dog or the family home.</p>
+          <ul class="usos" aria-label="What you can organise"><li><a class="u1" href="/en/shared-custody-calendar.html">Kids</a></li><li><a class="u2" href="/en/caring-for-elderly-parent-siblings.html">Elderly parents</a></li><li><a class="u3" href="/en/caregiver-shift-schedule.html">Dependent relative</a></li><li><a class="u4" href="/en/hospital-visit-rota-family.html">Hospital stays</a></li><li><a class="u5" href="/en/family-care-rota-template.html">Family care rota</a></li><li><a class="u6" href="/en/parenting-plan-calendar.html">Parenting plan</a></li></ul>
           <div class="tiendas"><a class="tienda" href="https://play.google.com/store/apps/details?id=com.custodiapp.app&hl=en" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg><span><small>Get it on</small>Google Play</span></a><a class="tienda" href="https://apps.apple.com/app/id6761027424" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small>App Store</span></a></div><p class="precio">One-time purchase. No subscription and no account.</p>
           <p class="atajos">Looking for something specific? <a href="/en/custody-holiday-schedule.html">Holidays</a>, <a href="/en/2-2-3-custody-schedule.html">2-2-3</a>, <a href="/en/alternating-weekends-custody-schedule.html">alternating weekends</a>, <a href="/en/caring-for-elderly-parent-siblings.html">caring for a parent</a> or <a href="#guides">all guides</a>.</p>
         </div>
-        <div class="hero-visual abanico">
-          <figure class="movil m-izq"><img src="/app-en-agenda.webp" width="390" height="844" loading="lazy" alt="My agenda: everything that is yours this week across all your calendars, with a heads-up when things overlap" /><figcaption>My agenda</figcaption></figure>
-          <figure class="movil m-der"><img src="/app-en-turnos.webp" width="390" height="844" loading="lazy" alt="Care rota calendar with morning, afternoon and night shifts shared between two people" /><figcaption>Care rota</figcaption></figure>
-          <figure class="movil m-centro"><img src="/app-en-custodia.webp" width="390" height="844" alt="CustodiApp custody calendar for December: green days with the kids, orange days without them" /><figcaption>Custody</figcaption></figure>
+        <div class="hero-visual escena">
+          <figure class="movil"><img src="/app-en-custodia.webp" width="390" height="844" alt="CustodiApp custody calendar for December: green days with the kids, orange days without them" /></figure>
         </div>
       </div>
     </section>
 
-    <section class="novedades" id="novedades-2">
+    <section class="organiza" id="organiza">
+      <div class="wrap">
+        <p class="pre">One app, everything you share</p>
+        <h2>Choose what you want to organise</h2>
+        <div class="pestanas" role="tablist" aria-label="Choose what you want to organise"><button type="button" role="tab" id="pt0" aria-controls="pp0" aria-selected="false" tabindex="-1">Kids</button><button type="button" role="tab" id="pt1" aria-controls="pp1" aria-selected="true">Care</button><button type="button" role="tab" id="pt2" aria-controls="pp2" aria-selected="false" tabindex="-1">My agenda</button></div>
+        <div class="panel" role="tabpanel" id="pp0" aria-labelledby="pt0" hidden>
+          <div><h3>Your custody calendar, as always</h3><p>Set your pattern once and the app fills in the whole year. You know who has the kids today, this weekend and in August.</p><ul><li>Alternate weeks, 2-2-3 or your own split</li><li>Christmas, Easter and summer from your parenting plan</li><li>Handover days, shown in both colours</li><li>Your parenting plan PDF, searchable and offline</li></ul><a class="duda-enlace" href="/en/shared-custody-calendar.html">How the custody calendar works</a></div>
+          <figure class="movil"><img src="/app-en-custodia.webp" width="390" height="844" loading="lazy" alt="Custody calendar in green and orange" /></figure>
+        </div>
+        <div class="panel" role="tabpanel" id="pp1" aria-labelledby="pt1">
+          <div><h3>Caring for your parents, together</h3><p>A separate calendar for each thing your family shares: an elderly parent, a dependent relative, the dog or the holiday home.</p><ul><li>Up to 6 people, each with their own colour</li><li>Morning, afternoon and night shifts</li><li>The app suggests the rota and you adjust it</li><li>Special periods: hospital, holidays, trips</li></ul><a class="duda-enlace" href="/en/caring-for-elderly-parent-siblings.html">Guide: caring for a parent between siblings</a></div>
+          <figure class="movil"><img src="/app-en-turnos.webp" width="390" height="844" loading="lazy" alt="Care rota with morning, afternoon and night shifts shared between Ana and Luis" /></figure>
+        </div>
+        <div class="panel" role="tabpanel" id="pp2" aria-labelledby="pt2" hidden>
+          <div><h3>Everything that is yours, in one view</h3><p>My agenda brings together what is yours from every calendar, week by week. If the kids and your shift with Mum fall on the same day, you get a heads-up.</p><ul><li>Week by week, at a glance</li><li>A heads-up when two things overlap</li><li>It only warns: you decide</li></ul><a class="duda-enlace" href="/en/family-care-rota-template.html">Guide: family care rota</a></div>
+          <figure class="movil"><img src="/app-en-agenda.webp" width="390" height="844" loading="lazy" alt="My agenda: everything that is yours this week across all your calendars, with a heads-up when things overlap" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="novedades" id="novedades">
       <div class="wrap">
         <p class="pre">New in 2.0</p>
         <h2>Much more than a custody calendar</h2>
-        <ul class="nov-grid">
-          <li><div class="ico ico-cal" aria-hidden="true"><i></i><i></i><i></i></div><h3>Several calendars</h3><p>One for your kids, one for caring for your mum, one for the family home. Each kept separate.</p></li>
-          <li><div class="ico ico-tur" aria-hidden="true"><i></i><i></i><i></i></div><h3>Morning, afternoon and night shifts</h3><p>Up to 6 people per calendar, each with their own colour. The app suggests the rota.</p></li>
-          <li><div class="ico ico-age" aria-hidden="true"><i></i></div><h3>My agenda</h3><p>Everything that is yours this week, across all your calendars. If two things overlap, you get a heads-up.</p></li>
-          <li><div class="ico ico-int" aria-hidden="true"><i></i></div><h3>Handover days</h3><p>The day the kids switch homes shows in both colours.</p></li>
-          <li><div class="ico ico-idi" aria-hidden="true"><b>EN</b><b>ES</b></div><h3>English and Spanish</h3><p>The whole app, in both languages.</p></li>
-          <li><div class="ico ico-cop" aria-hidden="true"><i></i></div><h3>Backup</h3><p>New phone? Take all your calendars and your parenting plan with you.</p></li>
-        </ul>
+        <ul class="nov-grid"><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="13" height="13" rx="3" fill="#2E7D32"/><rect x="8" y="9" width="13" height="12" rx="3" fill="#F57C00" stroke="#fff" stroke-width="1.5"/></svg></span><h3>Several calendars</h3><p>One for your kids, one for caring for your mum, one for the family home. Each kept separate.</p></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="3.4" rx="1.7" fill="#2F6FE0"/><rect x="3" y="10.3" width="18" height="3.4" rx="1.7" fill="#8E3FB5"/><rect x="3" y="15.6" width="18" height="3.4" rx="1.7" fill="#2F6FE0"/></svg></span><h3>Morning, afternoon and night shifts</h3><p>Up to 6 people per calendar. The app suggests the rota.</p></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" fill="#2D408F"/><rect x="6" y="9" width="12" height="2" rx="1" fill="#fff"/><rect x="6" y="13" width="8" height="2" rx="1" fill="#fff"/><circle cx="18" cy="17" r="4" fill="#F57C00"/><rect x="17.3" y="14.8" width="1.4" height="2.8" rx=".7" fill="#fff"/><circle cx="18" cy="18.8" r=".8" fill="#fff"/></svg></span><h3>My agenda</h3><p>Everything that is yours this week, with a heads-up when things overlap.</p></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><clipPath id="r"><rect x="3" y="3" width="18" height="18" rx="4"/></clipPath></defs><g clip-path="url(#r)"><rect x="3" y="3" width="18" height="18" fill="#F57C00"/><path d="M3 3h18L3 21z" fill="#2E7D32"/></g></svg></span><h3>Handover days</h3><p>The day the kids switch homes shows in both colours.</p></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#2D408F" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#2D408F" stroke-width="1.6"/></svg></span><h3>English and Spanish</h3><p>The whole app, in both languages.</p></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="15" rx="3" fill="#A5D6A7"/><rect x="4" y="6" width="13" height="15" rx="3" fill="#2E7D32"/><path d="M8 14l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Backup</h3><p>New phone? Take all your calendars and your parenting plan with you.</p></li></ul>
+        <p class="nota-ya">Already using CustodiApp? Your calendar and your data stay exactly as they were.</p>
       </div>
     </section>
+
 
     <section class="bloque" id="features">
       <div class="wrap">
@@ -300,21 +320,6 @@
           <li class="s"><h3>What does the plan say about pick-ups?</h3><p>Upload the PDF of your parenting plan and search it by keyword, inside the app and offline.</p><a class="duda-enlace" href="/en/parenting-plan-calendar.html">Parenting plan guide</a></li>
         </ul>
         <p class="etiquetas">You choose how it reads: <strong>With kids / No kids</strong> or <strong>With Dad / With Mom</strong>.</p>
-      </div>
-    </section>
-
-    <section class="bloque cuidados" id="care">
-      <div class="wrap cuidados-in">
-        <div class="cuidados-texto">
-          <h2>Now also for sharing care</h2>
-          <p>Create other calendars, separate from your children's, for anything shared between several people: up to 6, each with their own colour.</p>
-          <ul class="lista-cuidados"><li><a href="/en/caring-for-elderly-parent-siblings.html">Caring for a parent between siblings</a></li><li><a href="/en/caregiver-shift-schedule.html">Caregiver shifts: morning, afternoon and night</a></li></ul>
-          <p><strong>My agenda</strong> brings together everything you are on, week by week, and warns you when two things overlap. It only warns: you decide.</p>
-        </div>
-        <div class="pareja">
-          <figure class="movil"><img src="/app-en-turnos.webp" width="390" height="844" loading="lazy" alt="Care calendar for Mom with morning, afternoon and night shifts shared between Ana and Luis" /></figure>
-          <figure class="movil"><img src="/app-en-agenda.webp" width="390" height="844" loading="lazy" alt="My agenda: what is yours this week across all your calendars, with a warning when they overlap" /></figure>
-        </div>
       </div>
     </section>
 
@@ -353,5 +358,9 @@
     </section>
   </main>
   <footer class="pie"><div class="pie-in"><div class="pie-marca"><img src="/byvenero-logo-oscuro.svg" width="190" height="75" alt="by Venero" /></div><p class="pie-firma">CustodiApp is a by Venero app, made in Gran Canaria, Spain.</p><p class="pie-enlaces"><a href="/en/">Home</a><a href="https://custodiapp.es/privacy.html#en">Privacy policy</a><a href="https://custodiapp.es/aviso-legal.html" hreflang="es">Legal notice (in Spanish)</a><a href="mailto:soporte@custodiapp.es">soporte@custodiapp.es</a><a href="https://custodiapp.es/" hreflang="es" lang="es">Versión en español</a></p><p class="pie-copy">© 2026 Javier Martínez Venero · by Venero</p></div></footer>
+
+<script>
+(function(){var t=document.querySelectorAll('.pestanas [role=tab]');t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});});b.addEventListener('keydown',function(e){var i=[].indexOf.call(t,b);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length];n.click();n.focus();}});});})();
+</script>
 </body>
 </html>
