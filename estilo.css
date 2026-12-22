@@ -183,3 +183,40 @@ body.guia{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:
 .duda-enlace{display:inline-block;margin-top:8px;font-weight:700;color:var(--azul);text-underline-offset:3px}
 .atajos{margin-top:18px;font-size:.98rem;color:var(--gris);max-width:44ch;line-height:1.7}
 .atajos a{color:var(--azul);font-weight:600;text-underline-offset:3px}
+/* La noche sin nadie: tres turnos, uno vacío, y se enciende al tocarlo */
+.noche{position:relative;margin:44px auto 0;max-width:680px;padding:clamp(1.1rem,3vw,1.8rem);border-radius:20px;background:#141B2E;color:#FFF4E6}
+.noche-control{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.noche .noche-titulo{margin:0 0 1rem;font-size:clamp(1.25rem,3.4vw,1.6rem);line-height:1.25;min-height:2.5em;font-weight:800;color:#FFF4E6;max-width:none}
+.noche-turnos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.5rem,2vw,.9rem)}
+.noche-turno{display:block;min-width:0;text-align:center}
+.noche-ventana{display:block;position:relative;height:clamp(84px,20vw,112px);border-radius:12px 12px 4px 4px;border:3px solid #FFF4E6;overflow:hidden}
+.noche-ventana::before,.noche-ventana::after{content:"";position:absolute;background:#FFF4E6}
+.noche-ventana::before{left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px}
+.noche-ventana::after{top:46%;left:0;right:0;height:3px}
+.noche-manana .noche-ventana{background:linear-gradient(#9FD0EE,#FFE3A8)}
+.noche-tarde .noche-ventana{background:linear-gradient(#F39A4A,#C4512E)}
+.noche-vacia .noche-ventana{background:#0A0F1C;border-color:#8E9BBD;border-style:dashed;transition:background .5s,box-shadow .5s}
+.noche-vacia .noche-ventana::before,.noche-vacia .noche-ventana::after{background:#3A4666;transition:background .5s}
+.noche-turno b,.noche-turno small{display:block;line-height:1.3}
+.noche-turno b{margin-top:.55rem;font-size:.95rem;color:#FFF4E6}
+.noche-turno small{font-size:.86rem;color:#C9D2E8}
+.noche-vacia{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.noche-vacia small{color:#FFC389;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.noche-control:focus-visible~.noche-turnos .noche-vacia{outline:3px solid #FFC389;outline-offset:5px;border-radius:10px}
+.noche-despues{display:none!important}
+.noche-control:checked~.noche-turnos .noche-ventana{border-style:solid;border-color:#FFF4E6}
+.noche-control:checked~.noche-turnos .noche-vacia .noche-ventana{background:radial-gradient(circle at 50% 70%,#FFF0B8,#FFB84D 70%);box-shadow:0 0 34px 6px #FFB84D8C}
+.noche-control:checked~.noche-turnos .noche-vacia .noche-ventana::before,.noche-control:checked~.noche-turnos .noche-vacia .noche-ventana::after{background:#FFF4E6}
+.noche-control:checked~* .noche-antes,.noche-control:checked~.noche-antes{display:none!important}
+.noche-control:checked~* .noche-despues,.noche-control:checked~.noche-despues{display:block!important}
+.noche .noche-prensa{margin:1.1rem 0 0;padding-top:.9rem;border-top:1px solid #3A4666;font-size:.95rem;line-height:1.5;color:#C9D2E8;max-width:none}
+.noche .noche-prensa a{display:inline-block;padding:.35rem 0;color:#FFC389;font-weight:700;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.noche *{transition:none!important}}
+.noche-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.noche-sola{margin-top:0}
+.noche .noche-titulo{font-family:var(--serif)}
+.noche-video{margin:1rem 0 0}
+.noche-video summary{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.3rem 1.1rem;border:2px solid #FFC389;border-radius:99px;color:#FFF4E6;font-weight:700;cursor:pointer;list-style:none}
+.noche-video summary::-webkit-details-marker{display:none}
+.noche-video summary:focus-visible{outline:3px solid #FFF4E6;outline-offset:3px}
+.noche-video video{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:9/16;margin:1rem auto 0;border-radius:14px;background:#0A0F1C}
