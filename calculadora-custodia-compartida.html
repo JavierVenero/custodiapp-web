@@ -48,6 +48,30 @@
   ]
 }
   </script>
+<style>
+.calc{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:22px;margin-top:26px}
+.calc fieldset{border:0;padding:0;margin:0 0 18px}.calc legend,.calc .et{display:block;font-weight:700;margin-bottom:8px;padding:0}
+.calc .ops{display:flex;flex-wrap:wrap;gap:10px}
+.calc .ops label{display:flex;align-items:center;gap:8px;border:2px solid var(--linea);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:48px}
+.calc .ops label:has(input:checked){border-color:var(--azul);background:var(--papel)}
+.calc input[type=date],.calc select{font:inherit;color:inherit;padding:10px 12px;border:2px solid var(--linea);border-radius:12px;background:#fff;min-height:48px;max-width:100%}
+.calc input:focus-visible,.calc select:focus-visible,.calc button:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+.calc .fila{display:flex;flex-wrap:wrap;gap:18px 28px}.calc [hidden]{display:none!important}
+.calc-res{border-top:1px solid var(--linea);margin-top:22px;padding-top:20px}
+.guia .calc-hoy{font-family:var(--serif);font-size:clamp(1.35rem,5vw,1.9rem);font-weight:700;color:var(--azul-osc);margin:0;max-width:none;line-height:1.2}
+.guia .calc-aviso{border-left:4px solid var(--naranja);padding:4px 0 4px 14px}
+.calc-ley{display:flex;gap:20px;margin:18px 0 12px;font-weight:600}.calc-ley i{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:8px;vertical-align:-3px}
+.calc .si{background:var(--verde);color:#fff}.calc .no{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1px #AEB7CB}
+.meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:22px}
+.meses h3{margin-bottom:6px;text-transform:capitalize}
+.meses table{border-collapse:separate;border-spacing:2px;width:100%;table-layout:fixed;font-size:.84rem;text-align:center}
+.meses th{font-weight:600;color:var(--gris)}.meses td{padding:3px 0;border-radius:5px;line-height:1.5}
+.calc button{font:inherit;font-weight:700;color:#fff;background:var(--azul);border:0;border-radius:12px;padding:12px 18px;margin-top:22px;min-height:48px;cursor:pointer}
+@media print{@page{size:A4 landscape;margin:9mm}
+body.guia>*:not(main),main>*:not(.hero),.hero .container>*:not(.calc),.calc form,.calc button,.calc .calc-hoy,.calc .calc-aviso{display:none!important}
+.guia .hero{padding:0;background:none}.calc{border:0;padding:0;margin:0}.calc-res{border:0;padding:0;margin:0}.calc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.meses{grid-template-columns:repeat(4,1fr);gap:7px 16px}.meses table{font-size:11pt;border-spacing:1.5px}.meses td{padding:1.2pt 0}.meses h3{font-size:13pt;margin:0}.calc-ley{margin:0 0 5px}.guia .calc-nota{font-size:8pt;margin-top:5px;max-width:none}}
+</style>
 </head>
 <body class="guia">
 <header class="cab"><div class="cab-in"><a class="marca" href="https://custodiapp.es/" aria-label="CustodiApp by Venero, inicio"><img src="logo-192.png" width="34" height="41" alt="" /><span class="marca-txt"><span class="marca-nombre">CustodiApp</span><img class="marca-firma" src="byvenero-firma.svg" width="64" height="18" alt="by Venero" /></span></a><a class="btn-cab" href="#descargar">Descargar</a></div></header>
@@ -57,11 +81,56 @@
     <div class="container">
       <div class="eyebrow">Calendario visual · Convenio regulador · Pago único</div>
 
-      <h1>Calculadora de custodia compartida visual y fácil de entender</h1>
+      <h1>Calculadora de custodia compartida</h1>
 
-      <p class="hero-lead">
-        Muchas personas buscan una calculadora de custodia compartida para saber cómo quedan las semanas alternas, las vacaciones o los cambios durante el año. CustodiApp convierte esos cálculos en un calendario visual con vacaciones, excepciones, convenio regulador y etiquetas personalizables.
-      </p>
+      <p class="hero-lead">¿A quién le toca esta semana? ¿Y el año que viene? Dinos cómo os repartís y mira el año entero.</p>
+<div class="calc" id="calculadora">
+<form id="cf">
+<fieldset><legend>¿Qué dice vuestro acuerdo?</legend><div class="ops">
+<label><input type="radio" name="tipo" value="par" checked>Semanas pares e impares</label>
+<label><input type="radio" name="tipo" value="alt">Una semana cada uno, sin mirar el número</label></div></fieldset>
+<fieldset id="fp"><legend>¿Cuáles te tocan?</legend><div class="ops">
+<label><input type="radio" name="mias" value="1" checked>Las impares</label>
+<label><input type="radio" name="mias" value="0">Las pares</label></div></fieldset>
+<div class="fila"><div id="fa" hidden><label class="et" for="ref">Un día de una semana que te toque</label><input type="date" id="ref"></div>
+<div><label class="et" for="anio">Año</label><select id="anio"></select></div></div>
+</form>
+<noscript><p>Para hacer el cálculo, activa JavaScript en el navegador.</p></noscript>
+<div class="calc-res"><div aria-live="polite"><p class="calc-hoy" id="hoy"></p><p class="calc-aviso" id="aviso" hidden></p></div>
+<div class="calc-ley"><span><i class="si"></i>Con peques</span><span><i class="no"></i>Sin peques</span></div>
+<div class="meses" id="meses"></div>
+<p class="calc-nota">Semanas de lunes a domingo. No incluye vacaciones ni festivos: para esos días, mirad vuestro convenio o resolución. Lo que marcas aquí no se envía ni se guarda. Hecho en custodiapp.es</p>
+<button type="button" onclick="print()">Imprimir el año en una hoja</button></div></div>
+<script>
+(function(){
+var DIA=864e5,$=function(i){return document.getElementById(i)},f=$('cf');
+function u(y,m,d){return Date.UTC(y,m,d)}
+function lunes(t){return t-((new Date(t).getUTCDay()+6)%7)*DIA}
+function semana(t){var j=lunes(t)+3*DIA,y=new Date(j).getUTCFullYear();return Math.floor((j-u(y,0,1))/DIA/7)+1}
+function fecha(t){return new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'long',timeZone:'UTC'})}
+var a=new Date(),hoy=u(a.getFullYear(),a.getMonth(),a.getDate());
+$('ref').value=new Date(hoy).toISOString().slice(0,10);
+var y0=a.getFullYear();for(var k=0;k<3;k++)$('anio').add(new Option(y0+k,y0+k));
+if(a.getMonth()===11)$('anio').value=y0+1;
+function pinta(){
+ var par=f.tipo.value==='par',r=$('ref').valueAsNumber,y=+$('anio').value;
+ $('fp').hidden=!par;$('fa').hidden=par;if(isNaN(r))r=hoy;
+ function toca(t){return par?semana(t)%2===+f.mias.value:Math.abs(Math.round((lunes(t)-lunes(r))/DIA/7))%2===0}
+ var s=lunes(hoy)+7*DIA;while(toca(s)===toca(hoy))s+=7*DIA;
+ $('hoy').textContent=(toca(hoy)?'Esta semana te toca.':'Esta semana no te toca.')+' El cambio es el lunes '+fecha(s)+'.';
+ var av='';if(par)for(var l=lunes(u(y,0,1))-7*DIA;l<=u(y,11,31);l+=7*DIA)if(semana(l)===53&&l+13*DIA>=u(y,0,1)&&l+7*DIA>=hoy-6*DIA)av='Ojo: la semana del '+fecha(l)+' es la 53 y la del '+fecha(l+7*DIA)+' es la 1. Las dos son impares, así que '+(f.mias.value==='1'?'te tocan dos seguidas.':'no te toca ninguna de las dos.')+' Habladlo antes.';
+ $('aviso').textContent=av;$('aviso').hidden=!av;
+ var h='';for(var m=0;m<12;m++){
+  var n=new Date(u(y,m,1)).toLocaleDateString('es-ES',{month:'long',timeZone:'UTC'})+' '+y;
+  h+='<div><h3>'+n+'</h3><table aria-label="'+n+'"><tr><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th><th>D</th></tr>';
+  for(var t=lunes(u(y,m,1));t<=u(y,m+1,0);t+=7*DIA){h+='<tr>';for(var d=0;d<7;d++){var q=t+d*DIA,D=new Date(q);
+   if(D.getUTCMonth()!==m)h+='<td></td>';else{var c=toca(q);h+='<td class="'+(c?'si':'no')+'" aria-label="'+D.getUTCDate()+(c?', con peques':', sin peques')+'">'+D.getUTCDate()+'</td>'}}h+='</tr>'}
+  h+='</table></div>'}
+ $('meses').innerHTML=h}
+f.addEventListener('input',pinta);f.addEventListener('submit',function(e){e.preventDefault()});pinta();
+})();
+</script>
+<p class="hero-lead">¿Y las vacaciones, los puentes y los cambios de última hora? Eso ya lo lleva la app, en el móvil.</p>
 
       <div class="tiendas"><a class="tienda" href="https://play.google.com/store/apps/details?id=com.custodiapp.app" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg><span><small>Disponible en</small>Google Play</span></a><a class="tienda" href="https://apps.apple.com/es/app/custodiapp/id6761027424" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Disponible en</small>App Store</span></a></div><p class="precio">Pago único: <strong>2,99 €</strong> en Android y <strong>3,99 €</strong> en iPhone.</p>
 
@@ -75,7 +144,7 @@
     <div class="container">
       <div class="panel">
         <p>
-          Una calculadora tradicional te obliga a introducir fechas, contar semanas y revisar cada periodo especial. CustodiApp está pensada para verlo directamente en un calendario: semanas alternas, vacaciones, Navidad, Semana Santa, cambios puntuales y excepciones.
+          Esta calculadora reparte las semanas. CustodiApp añade lo demás: vacaciones, Navidad, Semana Santa, cambios puntuales y excepciones, todo en el mismo calendario.
         </p>
       </div>
     </div>
